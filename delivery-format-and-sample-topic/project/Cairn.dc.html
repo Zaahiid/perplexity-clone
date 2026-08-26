@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+--sans:'Instrument Sans',ui-sans-serif,Helvetica,Arial,sans-serif;
+--serif:'Newsreader',Georgia,'Times New Roman',serif;
+--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+--bg:#F7F7F7;--bg-2:#EDEDEE;--surface:#FFFFFF;--sunk:#F2F2F3;
+--ink:#18191B;--ink-2:#54575B;--ink-3:#6C6F74;
+--line:#E1E2E3;--line-2:#C9CBCD;
+--accent:#9A4632;--accent-2:#B25A44;--accent-soft:#F1E7E4;
+--good:#3D6754;
+}
+html[data-theme="dark"]{
+--bg:#141310;--bg-2:#1C1A16;--surface:#1D1B17;--sunk:#191712;
+--ink:#EFEBE2;--ink-2:#A29B8E;--ink-3:#938C7E;
+--line:#2C2A23;--line-2:#3B372E;
+--accent:#DE8259;--accent-2:#EA9068;--accent-soft:#2A2019;
+--good:#7FA98E;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+*{box-sizing:border-box;}
+::selection{background:var(--accent-soft);color:var(--accent);}
+button,input,textarea,select{font-family:inherit;color:inherit;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{color:var(--accent-2);text-decoration:underline;text-underline-offset:2px;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:var(--line-2);border:3px solid var(--bg);border-radius:99px;}
+::-webkit-scrollbar-track{background:transparent;}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideL{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:-380px 0}100%{background-position:380px 0}}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes sweep{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans)">
+
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:stretch;min-height:100vh">
+
+  <aside style="width:252px;flex:0 0 252px;border-right:1px solid var(--line);background:var(--bg);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 18px 16px;{{ railStyle }}">
+    <button onClick="{{ go }}" data-screen="home" style="display:flex;align-items:center;gap:10px;background:none;border:0;padding:0 0 26px 2px;cursor:pointer;text-align:left">
+      <span style="display:flex;flex-direction:column;gap:2px;align-items:center">
+        <span style="display:block;width:7px;height:7px;background:var(--accent);border-radius:1px"></span>
+        <span style="display:block;width:13px;height:5px;background:var(--ink);border-radius:1px"></span>
+        <span style="display:block;width:19px;height:5px;background:var(--ink);border-radius:1px"></span>
+      </span>
+      <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span style="font:500 17px/1 var(--sans);letter-spacing:.02em">Cairn</span></sc-if>
+    </button>
+
+    <nav style="display:flex;flex-direction:column;gap:1px">
+      <button onClick="{{ go }}" data-screen="home" style="{{ navHome }}" style-hover="background:var(--bg-2)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"></circle><line x1="10.4" y1="10.4" x2="14" y2="14" stroke="currentColor" stroke-width="1.4"></line></svg>
+        <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span>Search</span></sc-if>
+      </button>
+      <button onClick="{{ go }}" data-screen="discover" style="{{ navDiscover }}" style-hover="background:var(--bg-2)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="10.8" height="10.8" transform="rotate(45 8 8)" stroke="currentColor" stroke-width="1.4"></rect></svg>
+        <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span>Discover</span></sc-if>
+      </button>
+      <button onClick="{{ go }}" data-screen="library" style="{{ navLibrary }}" style-hover="background:var(--bg-2)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" stroke="currentColor" stroke-width="1.4"></rect><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.4"></line></svg>
+        <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span>Library</span></sc-if>
+      </button>
+      <button onClick="{{ go }}" data-screen="history" style="{{ navHistory }}" style-hover="background:var(--bg-2)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 4.6V8l2.6 1.6" stroke="currentColor" stroke-width="1.4"></path></svg>
+        <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span>History</span></sc-if>
+      </button>
+    </nav>
+
+    <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;padding:26px 8px 10px">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Projects</span>
+      <button onClick="{{ openModal }}" data-modal="project" style="background:none;border:0;padding:0;cursor:pointer;color:var(--ink-3);font-size:15px;line-height:1" title="New project">+</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1px">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+        <button onClick="{{ openProject }}" data-id="{{ p.id }}" style="display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;background:none;border:0;border-radius:2px;cursor:pointer;text-align:left;font:400 13px var(--sans);color:var(--ink-2)" style-hover="background:var(--bg-2);color:var(--ink)">
+          <span style="width:5px;height:5px;border-radius:1px;background:var(--line-2);flex:0 0 5px"></span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">{{ p.name }}</span>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">{{ p.count }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="padding:26px 8px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)">Recent</div>
+    <div style="display:flex;flex-direction:column;gap:1px;overflow-y:auto;overflow-x:hidden;flex:1;margin:0 -4px">
+      <sc-for list="{{ recent }}" as="r" hint-placeholder-count="5">
+        <button onClick="{{ openRecent }}" data-q="{{ r.q }}" style="display:block;width:100%;flex:0 0 auto;min-height:32px;padding:7px 12px;background:none;border:0;border-radius:2px;cursor:pointer;text-align:left;font:400 12.5px/1.45 var(--sans);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="background:var(--bg-2);color:var(--ink-2)">{{ r.q }}</button>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ railNarrow }}"><span style="display:block;flex:1;min-height:12px"></span></sc-if>
+    <button onClick="{{ go }}" data-screen="settings" style="{{ navSettings }}" style-hover="background:var(--bg-2)">
+      <span style="width:22px;height:22px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 10px var(--mono);color:var(--ink-2)">NR</span>
+      <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span style="flex:1;text-align:left">Nima Rahimi</span></sc-if>
+      <sc-if value="{{ railWide }}" hint-placeholder-val="{{ true }}"><span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">Pro</span></sc-if>
+    </button>
+  </aside>
+
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;height:56px;padding:0 26px;border-bottom:1px solid var(--line);background:var(--bg)">
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px">
+        <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">{{ crumbKind }}</span>
+        <span style="color:var(--line-2)">/</span>
+        <span style="font:400 13px var(--sans);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ crumbTitle }}</span>
+      </div>
+      <button onClick="{{ newResearch }}" style="display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:2px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 12.5px var(--sans);cursor:pointer" style-hover="background:var(--accent);border-color:var(--accent)">New research</button>
+      <button onClick="{{ toggleMobile }}" style="height:32px;padding:0 11px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 12.5px var(--sans);cursor:pointer" style-hover="color:var(--ink);border-color:var(--line-2)" title="Preview mobile layout">Mobile</button>
+      <button onClick="{{ toggleTheme }}" style="width:32px;height:32px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="color:var(--ink);border-color:var(--line-2)" title="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="4" stroke="currentColor" stroke-width="1.4"></circle><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M13 3l-1.1 1.1M4.1 11.9L3 13" stroke="currentColor" stroke-width="1.2"></path></svg>
+      </button>
+    </header>
+
+    <sc-if value="{{ sHome }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Home" style="flex:1;padding:66px 46px 60px;animation:fadeIn .2s ease-out">
+  <div style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:64px;align-items:start">
+    <div style="min-width:0">
+      <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px">Your intelligent research desk</div>
+      <h1 style="margin:0 0 14px;font:400 58px/1.02 var(--serif);letter-spacing:-.018em;max-width:15ch">Ask better questions.</h1>
+      <p style="margin:0 0 40px;font:400 16.5px/1.6 var(--sans);color:var(--ink-2);max-width:52ch;text-wrap:pretty">Search the web, understand complex topics, and build knowledge from sources you can check.</p>
+
+      <div style="border:1px solid var(--line-2);background:var(--surface);border-radius:3px;box-shadow:0 1px 0 var(--line);position:relative">
+        <sc-if value="{{ composerFocus }}">
+          <span style="position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);animation:sweep .35s cubic-bezier(.2,.7,.2,1) both;transform-origin:left"></span>
+        </sc-if>
+        <textarea value="{{ query }}" onChange="{{ setQuery }}" onKeyDown="{{ onKey }}" onFocus="{{ focusOn }}" onBlur="{{ focusOff }}" rows="3" aria-label="Ask a research question" placeholder="Ask anything — or paste a question, a claim to check, a topic to map" style="display:block;width:100%;border:0;background:none;resize:none;padding:20px 20px 6px;font:400 18px/1.5 var(--sans);outline:none"></textarea>
+        <div style="display:flex;align-items:center;gap:6px;padding:10px 14px 12px 16px;border-top:1px solid var(--line)">
+          <div style="position:relative">
+            <button onClick="{{ toggleModes }}" style="display:inline-flex;align-items:center;gap:7px;height:29px;padding:0 10px;border:1px solid var(--line-2);background:var(--bg);border-radius:2px;font:500 12px var(--sans);color:var(--ink);cursor:pointer" style-hover="border-color:var(--ink-3)">
+              <span style="width:5px;height:5px;border-radius:1px;background:var(--accent)"></span>
+              {{ mode }}
+              <span style="color:var(--ink-3);font-size:9px">▾</span>
+            </button>
+            <sc-if value="{{ modeOpen }}">
+              <div style="position:absolute;left:0;bottom:36px;width:290px;z-index:60;border:1px solid var(--line-2);background:var(--surface);border-radius:3px;box-shadow:0 18px 44px -20px rgba(26,24,21,.45);padding:6px;animation:riseIn .14s ease-out">
+                <button onClick="{{ pickMode }}" data-mode="Quick" style="display:block;width:100%;text-align:left;padding:9px 10px;background:none;border:0;border-radius:2px;cursor:pointer" style-hover="background:var(--bg-2)">
+                  <span style="display:flex;align-items:baseline;gap:8px;font:500 13px var(--sans)">Quick<span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">~4s</span></span>
+                  <span style="display:block;font:400 12px/1.5 var(--sans);color:var(--ink-2);margin-top:2px">One pass over the web. Short, cited answer.</span>
+                </button>
+                <button onClick="{{ pickMode }}" data-mode="Deep Research" style="display:block;width:100%;text-align:left;padding:9px 10px;background:none;border:0;border-radius:2px;cursor:pointer" style-hover="background:var(--bg-2)">
+                  <span style="display:flex;align-items:baseline;gap:8px;font:500 13px var(--sans)">Deep Research<span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">~3 min</span></span>
+                  <span style="display:block;font:400 12px/1.5 var(--sans);color:var(--ink-2);margin-top:2px">Breaks the question apart, reads more, reconciles disagreements, writes a report.</span>
+                </button>
+              </div>
+            </sc-if>
+          </div>
+          <button onClick="{{ go }}" data-screen="doc" style="display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 10px;border:1px solid transparent;background:none;border-radius:2px;font:400 12px var(--sans);color:var(--ink-2);cursor:pointer" style-hover="background:var(--bg-2);color:var(--ink)">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="1.8" width="10" height="12.4" stroke="currentColor" stroke-width="1.3"></rect><line x1="5.4" y1="6" x2="10.6" y2="6" stroke="currentColor" stroke-width="1.3"></line><line x1="5.4" y1="9" x2="10.6" y2="9" stroke="currentColor" stroke-width="1.3"></line></svg>
+            Attach
+          </button>
+          <span style="display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 9px;font:400 11.5px var(--sans);color:var(--ink-3)">
+            <span style="width:5px;height:5px;border-radius:9px;background:var(--good)"></span>Web · live index
+          </span>
+          <button onClick="{{ submit }}" style="margin-left:auto;display:inline-flex;align-items:center;gap:9px;height:33px;padding:0 15px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 13px var(--sans);cursor:pointer" style-hover="background:var(--accent)">
+            Search
+            <span style="font-family:var(--mono);font-size:11px;opacity:.6">⏎</span>
+          </button>
+        </div>
+        <sc-if value="{{ composerFocus }}">
+          <div style="position:absolute;left:0;right:0;top:100%;display:flex;gap:18px;padding:9px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-3);animation:fadeIn .2s ease-out">
+            <span>⏎ search</span><span>⇧⏎ new line</span><span>⌘K commands</span><span>⌘⇧D deep research</span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="margin-top:78px;display:flex;align-items:baseline;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid var(--ink)">
+        <h2 style="margin:0;font:500 13px var(--sans);letter-spacing:.01em">Start from a question worth asking</h2>
+        <span style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Curated</span>
+      </div>
+      <div>
+        <button onClick="{{ useSuggestion }}" data-q="How close are solid-state batteries to mass production?" style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:18px;align-items:baseline;width:100%;text-align:left;padding:19px 6px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">01</span>
+          <span><span style="display:block;font:400 19px/1.35 var(--serif)">How close are solid-state batteries to mass production?</span><span style="display:block;font:400 12.5px/1.6 var(--sans);color:var(--ink-2);margin-top:5px;max-width:60ch">Six announced launch dates, three chemistries, one manufacturing problem.</span></span>
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Technology</span>
+        </button>
+        <button onClick="{{ useSuggestion }}" data-q="What do we actually know about the effect of four-day work weeks on output?" style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:18px;align-items:baseline;width:100%;text-align:left;padding:19px 6px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">02</span>
+          <span><span style="display:block;font:400 19px/1.35 var(--serif)">What do we actually know about four-day work weeks and output?</span><span style="display:block;font:400 12.5px/1.6 var(--sans);color:var(--ink-2);margin-top:5px;max-width:60ch">Twelve trials, mostly self-reported. Where the evidence is thin.</span></span>
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Business</span>
+        </button>
+        <button onClick="{{ useSuggestion }}" data-q="Who first translated Hafez into English, and how faithful was it?" style="display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:18px;align-items:baseline;width:100%;text-align:left;padding:19px 6px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">03</span>
+          <span><span style="display:block;font:400 19px/1.35 var(--serif)">Who first translated Hafez into English, and how faithful was it?</span><span style="display:block;font:400 12.5px/1.6 var(--sans);color:var(--ink-2);margin-top:5px;max-width:60ch">From Sir William Jones to Gertrude Bell, tracing what the ghazal lost.</span></span>
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">Literature</span>
+        </button>
+      </div>
+    </div>
+
+    <aside style="min-width:0;padding-top:6px">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:11px;border-bottom:1px solid var(--line)">Trending now</div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ trending }}" as="t" hint-placeholder-count="5">
+          <button onClick="{{ useSuggestion }}" data-q="{{ t.q }}" style="display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;font:400 13px/1.45 var(--sans);color:var(--ink-2)" style-hover="color:var(--ink)">
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3);padding-top:2px">{{ t.n }}</span>
+            <span style="flex:1;text-wrap:pretty">{{ t.q }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:30px 0 11px;border-bottom:1px solid var(--line)">Pick up where you left off</div>
+      <button onClick="{{ openProject }}" data-id="batteries" style="display:block;width:100%;text-align:left;padding:14px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+        <span style="display:block;font:400 15px/1.3 var(--serif)">Solid-State Batteries</span>
+        <span style="display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:5px">14 items · edited 2h ago</span>
+      </button>
+      <button onClick="{{ go }}" data-screen="doc" style="display:block;width:100%;text-align:left;padding:14px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+        <span style="display:block;font:400 15px/1.3 var(--serif)">Solid-State Roadmap 2026.pdf</span>
+        <span style="display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-top:5px">Document · 48 pages</span>
+      </button>
+    </aside>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sAnswer }}">
+<section data-screen-label="Answer" style="flex:1;display:flex;align-items:stretch;min-height:calc(100vh - 56px)">
+  <div style="flex:1 1 auto;min-width:430px;padding:44px 48px 140px;animation:fadeIn .2s ease-out">
+    <div style="max-width:730px;margin:0 auto">
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">
+          <span style="width:5px;height:5px;border-radius:1px;background:var(--accent)"></span>{{ mode }}
+        </span>
+        <sc-if value="{{ answered }}">
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--ink-3)">10 sources · 4 domains · 3.4s</span>
+        </sc-if>
+      </div>
+
+      <h1 style="margin:0 0 30px;font:400 34px/1.22 var(--serif);letter-spacing:-.012em;text-wrap:pretty">{{ query }}</h1>
+
+      <sc-if value="{{ searching }}">
+        <div style="border-top:1px solid var(--ink);padding-top:16px;animation:fadeIn .2s ease-out">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Researching</div>
+          <sc-for list="{{ stagesView }}" as="st" hint-placeholder-count="5">
+            <div style="{{ st.style }}">
+              <span style="{{ st.dot }};margin-top:6px;flex:0 0 6px"></span>
+              <span style="flex:1">
+                <span style="display:block;font:400 14.5px var(--sans)">{{ st.label }}</span>
+                <sc-if value="{{ st.showNote }}"><span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:3px">{{ st.note }}</span></sc-if>
+              </span>
+              <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3);padding-top:2px">{{ st.n }}</span>
+            </div>
+          </sc-for>
+          <div style="margin-top:26px;display:flex;flex-direction:column;gap:11px">
+            <div style="height:13px;border-radius:2px;background:linear-gradient(90deg,var(--bg-2) 8%,var(--sunk) 18%,var(--bg-2) 33%);background-size:800px 100%;animation:shimmer 1.4s linear infinite;width:100%"></div>
+            <div style="height:13px;border-radius:2px;background:linear-gradient(90deg,var(--bg-2) 8%,var(--sunk) 18%,var(--bg-2) 33%);background-size:800px 100%;animation:shimmer 1.4s linear infinite;width:92%"></div>
+            <div style="height:13px;border-radius:2px;background:linear-gradient(90deg,var(--bg-2) 8%,var(--sunk) 18%,var(--bg-2) 33%);background-size:800px 100%;animation:shimmer 1.4s linear infinite;width:64%"></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ errored }}">
+        <div style="border-top:1px solid var(--accent);padding:22px 0 0;animation:fadeIn .2s ease-out">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Search failed</div>
+          <h2 style="margin:0 0 8px;font:400 21px/1.3 var(--serif)">We couldn't reach the index</h2>
+          <p style="margin:0 0 18px;font:400 14px/1.65 var(--sans);color:var(--ink-2);max-width:58ch">The question was understood and saved — nothing was lost. This looks like a network problem on your side; four of ten sources were already fetched and are cached below.</p>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ retry }}" style="height:34px;padding:0 14px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer">Try again</button>
+            <button onClick="{{ go }}" data-screen="history" style="height:34px;padding:0 14px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 12.5px var(--sans);cursor:pointer">Open in history</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ answered }}">
+      <article style="animation:riseIn .3s cubic-bezier(.2,.7,.2,1) both">
+        <sc-if value="{{ deepMode }}">
+          <div style="border:1px solid var(--line);background:var(--sunk);border-radius:2px;padding:16px 18px;margin-bottom:30px">
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px">Deep research report · 4 sub-questions · 34 citations</div>
+            <ol style="margin:0;padding-left:18px;display:grid;grid-template-columns:1fr 1fr;gap:5px 24px;font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">
+              <li>Technical readiness of the cell</li>
+              <li>Manufacturing cost at scale</li>
+              <li>What OEM roadmaps actually commit to</li>
+              <li>Where lithium-ion improvement lands</li>
+            </ol>
+          </div>
+        </sc-if>
+
+        <div style="border-top:1px solid var(--ink);padding-top:15px;margin-bottom:34px">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:11px">Short answer</div>
+          <p style="margin:0;font:400 20px/1.62 var(--serif);letter-spacing:.002em;text-wrap:pretty">Not before 2028 for anything that deserves the word "mass." Pilot lines are producing validated cells today<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s3" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">3</button><button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s6" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">6</button>, but at hundreds of cells per month rather than the millions an automotive line consumes. The binding constraint is not the chemistry — it is separator manufacturing and stack pressure<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s9" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">9</button>.</p>
+        </div>
+
+        <h2 style="margin:0 0 12px;font:400 24px/1.3 var(--serif);letter-spacing:-.008em">Where the technology actually stands</h2>
+        <p style="margin:0 0 16px;font:400 15.5px/1.75 var(--sans);color:var(--ink);max-width:66ch;text-wrap:pretty">Cell-level performance is no longer the open question. Sulfide-electrolyte pouch cells have held 82% capacity over 800 cycles at 4C in peer-reviewed testing<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s1" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">1</button>, which would be competitive with the best liquid-electrolyte cells shipping today. The caveat sits in the method section: those results assume 2 MPa of stack pressure held for the life of the cell, a condition no production vehicle pack provides.</p>
+        <p style="margin:0 0 20px;font:400 15.5px/1.75 var(--sans);color:var(--ink);max-width:66ch;text-wrap:pretty">Drop that pressure to a realistic 0.2 MPa and interfacial resistance rises roughly sixfold<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s9" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">9</button>. Every credible roadmap therefore spends its engineering budget on mechanical design, not on new electrolytes.</p>
+
+        <div style="border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:18px 0;margin:0 0 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:baseline">
+          <span style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)">Key fact</span>
+          <span style="font:400 16px/1.6 var(--serif)">A pilot line makes cells in the hundreds per month. An automotive line needs roughly one million per month, per line — four orders of magnitude, and that gap is the whole story.</span>
+        </div>
+
+        <h2 style="margin:0 0 12px;font:400 24px/1.3 var(--serif);letter-spacing:-.008em">The three bottlenecks</h2>
+        <ul style="margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px;max-width:66ch">
+          <li style="display:grid;grid-template-columns:16px 1fr;gap:12px;font:400 15px/1.7 var(--sans)"><span style="width:4px;height:4px;border-radius:1px;background:var(--accent);margin-top:11px"></span><span><strong style="font-weight:500">Separator yield.</strong> Thin, defect-free ceramic or sulfide sheets are the hardest part to make continuously; cost falls from $34/m² to about $7/m² only above 20 GWh of annual output<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s2" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">2</button>.</span></li>
+          <li style="display:grid;grid-template-columns:16px 1fr;gap:12px;font:400 15px/1.7 var(--sans)"><span style="width:4px;height:4px;border-radius:1px;background:var(--accent);margin-top:11px"></span><span><strong style="font-weight:500">Dry-room capacity.</strong> Sulfide chemistries react with humidity, so the plant, not the cell, sets the capital cost.</span></li>
+          <li style="display:grid;grid-template-columns:16px 1fr;gap:12px;font:400 15px/1.7 var(--sans)"><span style="width:4px;height:4px;border-radius:1px;background:var(--accent);margin-top:11px"></span><span><strong style="font-weight:500">A moving target.</strong> Lithium-ion packs reached $109/kWh in 2025, down 14% year on year<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s5" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">5</button>. Solid-state has to beat where lithium-ion will be, not where it is.</span></li>
+        </ul>
+
+        <h2 style="margin:0 0 14px;font:400 24px/1.3 var(--serif);letter-spacing:-.008em">What the roadmaps claim</h2>
+        <div style="border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-bottom:10px">
+          <table style="width:100%;border-collapse:collapse;font:400 13px var(--sans)">
+            <thead>
+              <tr style="background:var(--sunk)">
+                <th style="text-align:left;padding:10px 14px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)">Maker</th>
+                <th style="text-align:left;padding:10px 14px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)">Chemistry</th>
+                <th style="text-align:left;padding:10px 14px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)">Pilot</th>
+                <th style="text-align:left;padding:10px 14px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)">Stated SOP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:11px 14px;border-bottom:1px solid var(--line)">Toyota</td><td style="padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2)">Sulfide</td><td style="padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2)">Teiho, running</td><td style="padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px">2027–28</td></tr>
+              <tr><td style="padding:11px 14px;border-bottom:1px solid var(--line)">Samsung SDI</td><td style="padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2)">Oxide</td><td style="padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2)">Suwon, sampling</td><td style="padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px">2027</td></tr>
+              <tr><td style="padding:11px 14px">QuantumScape</td><td style="padding:11px 14px;color:var(--ink-2)">Ceramic separator</td><td style="padding:11px 14px;color:var(--ink-2)">B-sample volume</td><td style="padding:11px 14px;font-family:var(--mono);font-size:12px">not given</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:0 0 26px;font-family:var(--mono);font-size:10.5px;line-height:1.6;color:var(--ink-3)">Compiled from <button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onClick="{{ showCite }}" data-cite="s6" style="font:500 10.5px var(--mono);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px">Reuters</button>, <button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onClick="{{ showCite }}" data-cite="s7" style="font:500 10.5px var(--mono);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px">Nikkei Asia</button> and <button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onClick="{{ showCite }}" data-cite="s3" style="font:500 10.5px var(--mono);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px">the Q2 2026 shareholder letter</button>. SOP = start of production.</p>
+
+        <blockquote style="margin:0 0 12px;padding:0 0 0 22px;border-left:1px solid var(--line-2)">
+          <p style="margin:0 0 8px;font:400 17.5px/1.6 var(--serif);font-style:italic;color:var(--ink)">Every announced start-of-production date since 2020 has moved right by an average of 2.3 years. The pattern is not chemistry failure — it is the absence of manufacturing equipment at scale.</p>
+          <cite style="font-family:var(--mono);font-size:10.5px;font-style:normal;color:var(--ink-3)">IEEE Spectrum, February 2026<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onClick="{{ showCite }}" data-cite="s4" style="vertical-align:super;margin-left:3px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">4</button></cite>
+        </blockquote>
+
+        <div style="border:1px solid var(--line);border-radius:2px;margin:26px 0 30px;background:var(--sunk)">
+          <button onClick="{{ toggleEvidence }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 15px;background:none;border:0;cursor:pointer;text-align:left">
+            <span style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Evidence</span>
+            <span style="font:400 13px var(--sans);color:var(--ink);flex:1">{{ evidenceLabel }}</span>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">3 sources</span>
+          </button>
+          <sc-if value="{{ evidence }}">
+            <div style="padding:2px 15px 15px;animation:fadeIn .18s ease-out">
+              <div style="display:grid;grid-template-columns:130px 1fr;gap:10px 16px;font:400 12.5px/1.6 var(--sans);border-top:1px solid var(--line);padding-top:12px">
+                <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">nature.com</span><span>800 cycles at 4C, 82% retention — <span style="color:var(--ink-2)">but at 2 MPa stack pressure</span></span>
+                <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">cell.com</span><span>6× interfacial resistance at 0.2 MPa — <span style="color:var(--ink-2)">directly qualifies the result above</span></span>
+                <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">anl.gov</span><span>Separator cost curve — <span style="color:var(--ink-2)">independent of both, agrees on scale threshold</span></span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <h2 style="margin:0 0 12px;font:400 24px/1.3 var(--serif);letter-spacing:-.008em">What would move the date</h2>
+        <p style="margin:0 0 34px;font:400 15.5px/1.75 var(--sans);max-width:66ch;text-wrap:pretty">Watch for two disclosures rather than announcements: a separator line quoted in square metres per minute, and a cell-level warranty. Government targets still list solid-state manufacturing readiness at TRL 5–6<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onFocus="{{ showCite }}" onClick="{{ showCite }}" data-cite="s8" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">8</button> — the step from 6 to 9 has historically taken four to six years in battery manufacturing.</p>
+
+        <div style="display:flex;align-items:center;gap:8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px">
+          <button onClick="{{ toastSave }}" style="display:inline-flex;align-items:center;gap:7px;height:31px;padding:0 12px;border:1px solid var(--line-2);background:var(--surface);border-radius:2px;font:400 12.5px var(--sans);color:var(--ink);cursor:pointer" style-hover="border-color:var(--ink-3)">Save answer</button>
+          <button onClick="{{ openModal }}" data-modal="move" style="display:inline-flex;align-items:center;gap:7px;height:31px;padding:0 12px;border:1px solid transparent;background:none;border-radius:2px;font:400 12.5px var(--sans);color:var(--ink-2);cursor:pointer" style-hover="background:var(--bg-2);color:var(--ink)">Move to project</button>
+          <button onClick="{{ toastOpen }}" style="display:inline-flex;align-items:center;gap:7px;height:31px;padding:0 12px;border:1px solid transparent;background:none;border-radius:2px;font:400 12.5px var(--sans);color:var(--ink-2);cursor:pointer" style-hover="background:var(--bg-2);color:var(--ink)">Export</button>
+          <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-3)">Synthesis · not a source</span>
+        </div>
+
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:11px;border-bottom:1px solid var(--ink)">Keep going</div>
+        <div>
+          <sc-for list="{{ followUps }}" as="f" hint-placeholder-count="4">
+            <button onClick="{{ followUp }}" data-q="{{ f.q }}" style="display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;padding:14px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;font:400 16px/1.4 var(--serif);color:var(--ink)" style-hover="background:var(--sunk);color:var(--accent)">
+              <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">→</span>
+              <span style="flex:1;text-wrap:pretty">{{ f.q }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </article>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ answered }}">
+      <div style="position:fixed;left:252px;right:0;bottom:0;z-index:35;padding:16px 48px 22px;{{ barLeft }};background:linear-gradient(to top,var(--bg) 62%,transparent);pointer-events:none">
+        <div style="max-width:730px;margin:0 auto;pointer-events:auto">
+          <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--surface);border-radius:3px;padding:7px 8px 7px 15px;box-shadow:0 10px 30px -18px rgba(26,24,21,.35)">
+            <input value="{{ query }}" onChange="{{ setQuery }}" onKeyDown="{{ onKey }}" aria-label="Ask a follow-up" placeholder="Ask a follow-up…" style="flex:1;min-width:0;border:0;background:none;outline:none;font:400 14px var(--sans);height:30px" />
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">{{ mode }}</span>
+            <button onClick="{{ submit }}" style="height:30px;padding:0 13px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer" style-hover="background:var(--accent)">Ask</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ panel }}">
+    <aside style="width:342px;flex:0 0 342px;border-left:1px solid var(--line);background:var(--sunk);padding:26px 22px 60px;animation:slideL .24s cubic-bezier(.2,.7,.2,1) both">
+      <div style="display:flex;align-items:baseline;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line-2);margin-bottom:6px">
+        <span style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)">Sources</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">{{ srcCount }} / {{ sourceTotal }}</span>
+        <button onClick="{{ togglePanel }}" style="margin-left:auto;background:none;border:0;color:var(--ink-3);cursor:pointer;font-family:var(--mono);font-size:11px" style-hover="color:var(--ink)" title="Collapse panel">→|</button>
+      </div>
+      <sc-for list="{{ sourceGroups }}" as="g" hint-placeholder-count="2">
+        <div style="padding-top:18px">
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px">
+            <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">{{ g.label }}</span>
+            <span style="flex:1;height:1px;background:var(--line)"></span>
+          </div>
+          <sc-for list="{{ g.items }}" as="src" hint-placeholder-count="3">
+            <div style="padding:13px 0;border-bottom:1px solid var(--line);animation:riseIn .3s ease-out both">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+                <span style="width:16px;height:16px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 8.5px var(--mono);color:var(--ink-2);flex:0 0 16px">{{ src.mark }}</span>
+                <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ src.domain }}</span>
+                <span style="margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--ink-3)">{{ src.date }}</span>
+              </div>
+              <div style="font:400 14px/1.4 var(--serif);margin-bottom:6px;text-wrap:pretty">{{ src.title }}</div>
+              <p style="margin:0 0 9px;font:400 11.5px/1.6 var(--sans);color:var(--ink-2)">{{ src.excerpt }}</p>
+              <div style="display:flex;align-items:center;gap:9px">
+                <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">{{ src.type }}</span>
+                <span style="flex:1;display:flex;align-items:center;gap:5px">
+                  <span style="flex:1;height:2px;background:var(--line-2);position:relative;overflow:hidden"><span style="{{ src.relBar }}"></span></span>
+                  <span style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3)">{{ src.rel }}</span>
+                </span>
+                <button onClick="{{ saveSource }}" data-id="{{ src.id }}" style="background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-3)" style-hover="color:var(--accent)">{{ src.savedLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <sc-if value="{{ searching }}">
+        <div style="padding-top:16px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);animation:breathe 1.2s ease-in-out infinite">reading…</div>
+      </sc-if>
+    </aside>
+  </sc-if>
+  <sc-if value="{{ panelClosed }}">
+    <button onClick="{{ togglePanel }}" style="width:46px;flex:0 0 46px;border:0;border-left:1px solid var(--line);background:var(--sunk);cursor:pointer;display:flex;align-items:flex-start;justify-content:center;padding-top:26px" style-hover="background:var(--bg-2)">
+      <span style="writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)">Sources {{ sourceTotal }}</span>
+    </button>
+  </sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ sDeep }}">
+<section data-screen-label="Deep research" style="flex:1;padding:52px 48px 80px;animation:fadeIn .2s ease-out">
+  <div style="max-width:760px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)"><span style="width:5px;height:5px;border-radius:1px;background:var(--accent);animation:breathe 1.1s ease-in-out infinite"></span>Deep research in progress</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">elapsed {{ elapsed }}</span>
+      <button onClick="{{ newResearch }}" style="margin-left:auto;background:none;border:1px solid var(--line);height:28px;padding:0 11px;border-radius:2px;font:400 12px var(--sans);color:var(--ink-2);cursor:pointer" style-hover="color:var(--ink)">Stop</button>
+    </div>
+    <h1 style="margin:0 0 8px;font:400 30px/1.24 var(--serif);letter-spacing:-.01em;text-wrap:pretty">{{ query }}</h1>
+    <p style="margin:0 0 26px;font:400 14px/1.7 var(--sans);color:var(--ink-2);max-width:60ch">Working through this in stages. You can leave — the report will be waiting in your Library, and sources appear as they're read.</p>
+    <div style="height:2px;background:var(--line);margin-bottom:6px;overflow:hidden"><div style="height:100%;background:var(--accent);{{ deepPct }}"></div></div>
+    <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-bottom:26px"><span>{{ srcCount }} sources read</span><span>no fake percentages · stage {{ deepStage }} of 7</span></div>
+
+    <div style="border-top:1px solid var(--ink)">
+      <sc-for list="{{ deepView }}" as="d" hint-placeholder-count="7">
+        <div style="{{ d.style }}">
+          <span style="{{ d.dot }};margin-top:7px;flex:0 0 7px"></span>
+          <span style="flex:1">
+            <span style="display:block;font:400 15.5px/1.4 var(--serif)">{{ d.label }}</span>
+            <span style="display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:4px">{{ d.note }}</span>
+          </span>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3);padding-top:4px">{{ d.n }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sDiscover }}">
+<section data-screen-label="Discover" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+  <div style="max-width:1120px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:34px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Edited daily · 18 August 2026</div>
+        <h1 style="margin:0;font:400 40px/1.05 var(--serif);letter-spacing:-.018em">Discover</h1>
+      </div>
+      <p style="margin:0;max-width:34ch;font:400 13px/1.65 var(--sans);color:var(--ink-2);text-align:right">Questions worth an hour of your attention, each one already researched and cited.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;align-items:start;margin-bottom:52px">
+      <article>
+        <div style="height:250px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--bg-2) 0 9px,var(--sunk) 9px 18px);display:flex;align-items:flex-end;padding:12px;margin-bottom:18px"><span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">lead image — drop art here</span></div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:9px">Science · 14 sources</div>
+        <h2 style="margin:0 0 10px;font:400 33px/1.14 var(--serif);letter-spacing:-.014em;max-width:26ch;text-wrap:pretty">The quiet reason fusion timelines finally started converging</h2>
+        <p style="margin:0 0 14px;font:400 15px/1.72 var(--sans);color:var(--ink-2);max-width:58ch;text-wrap:pretty">Three independent teams reported the same magnet result within eleven weeks. That is not a breakthrough story — it is a manufacturing story, and it is the first one this field has had.</p>
+        <button onClick="{{ useSuggestion }}" data-q="Why did fusion timelines converge in 2026?" style="display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;font:500 12.5px var(--sans);color:var(--accent)" style-hover="color:var(--accent-2)">Read the research →</button>
+      </article>
+
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:11px;border-bottom:1px solid var(--ink)">Latest developments</div>
+        <button onClick="{{ useSuggestion }}" data-q="What is in the EU AI Act's August 2026 obligations?" style="display:block;width:100%;text-align:left;padding:15px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Policy</span>
+          <span style="display:block;font:400 17px/1.32 var(--serif);text-wrap:pretty">The AI Act's August obligations, without the commentary</span>
+        </button>
+        <button onClick="{{ useSuggestion }}" data-q="Why are container freight rates falling while volumes rise?" style="display:block;width:100%;text-align:left;padding:15px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Business</span>
+          <span style="display:block;font:400 17px/1.32 var(--serif);text-wrap:pretty">Freight rates are falling while volumes rise. Both are true.</span>
+        </button>
+        <button onClick="{{ useSuggestion }}" data-q="What does the 2026 Antarctic sea ice minimum tell us?" style="display:block;width:100%;text-align:left;padding:15px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Climate</span>
+          <span style="display:block;font:400 17px/1.32 var(--serif);text-wrap:pretty">Reading this year's Antarctic minimum against the last four</span>
+        </button>
+        <button onClick="{{ useSuggestion }}" data-q="Has weight-loss drug demand peaked?" style="display:block;width:100%;text-align:left;padding:15px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Health</span>
+          <span style="display:block;font:400 17px/1.32 var(--serif);text-wrap:pretty">Where the weight-loss drug market actually is now</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:2px">
+      <span style="font:500 13px var(--sans)">By subject</span>
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Technology · Business · Culture · History · Literature</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px">
+      <div style="border-bottom:1px solid var(--line);padding:22px 0">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Technology</div>
+        <h3 style="margin:0 0 8px;font:400 20px/1.26 var(--serif);text-wrap:pretty">What on-device models changed about privacy law</h3>
+        <p style="margin:0;font:400 13px/1.68 var(--sans);color:var(--ink-2)">Nine jurisdictions, two definitions of "processing," one unresolved conflict.</p>
+      </div>
+      <div style="border-bottom:1px solid var(--line);padding:22px 0">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">History</div>
+        <h3 style="margin:0 0 8px;font:400 20px/1.26 var(--serif);text-wrap:pretty">The 1970s oil shock, re-read with today's data</h3>
+        <p style="margin:0;font:400 13px/1.68 var(--sans);color:var(--ink-2)">Revised series suggest the demand response was faster than contemporaries believed.</p>
+      </div>
+      <div style="border-bottom:1px solid var(--line);padding:22px 0">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Literature</div>
+        <h3 style="margin:0 0 8px;font:400 20px/1.26 var(--serif);text-wrap:pretty">Why every English Hafez sounds like its translator</h3>
+        <p style="margin:0;font:400 13px/1.68 var(--sans);color:var(--ink-2)">A line-by-line comparison across six versions, 1771 to 2019.</p>
+      </div>
+      <div style="border-bottom:1px solid var(--line);padding:22px 0">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Business</div>
+        <h3 style="margin:0 0 8px;font:400 20px/1.26 var(--serif);text-wrap:pretty">The unit economics of same-day grocery, finally public</h3>
+        <p style="margin:0;font:400 13px/1.68 var(--sans);color:var(--ink-2)">Two filings disclose per-order contribution margin for the first time.</p>
+      </div>
+      <div style="border-bottom:1px solid var(--line);padding:22px 0">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Culture</div>
+        <h3 style="margin:0 0 8px;font:400 20px/1.26 var(--serif);text-wrap:pretty">Museum attendance recovered. Membership did not.</h3>
+        <p style="margin:0;font:400 13px/1.68 var(--sans);color:var(--ink-2)">Forty institutions' annual reports point at the same structural shift.</p>
+      </div>
+      <div style="border-bottom:1px solid var(--line);padding:22px 0">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Science</div>
+        <h3 style="margin:0 0 8px;font:400 20px/1.26 var(--serif);text-wrap:pretty">The replication record of nudge research, ten years on</h3>
+        <p style="margin:0;font:400 13px/1.68 var(--sans);color:var(--ink-2)">Effect sizes shrank by two-thirds; three findings held firm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sLibrary }}">
+<section data-screen-label="Library" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+  <div style="max-width:1000px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px">48 items · 4 projects</div>
+        <h1 style="margin:0;font:400 36px/1.05 var(--serif);letter-spacing:-.016em">Library</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input placeholder="Filter library…" style="height:33px;width:220px;padding:0 11px;border:1px solid var(--line-2);background:var(--surface);border-radius:2px;font:400 12.5px var(--sans);outline:none" />
+        <button onClick="{{ openModal }}" data-modal="project" style="height:33px;padding:0 13px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer" style-hover="background:var(--accent)">New project</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:4px">
+      <sc-for list="{{ libTabs }}" as="t" hint-placeholder-count="5">
+        <button onClick="{{ setTab }}" data-tab="{{ t.id }}" style="{{ t.style }}">{{ t.label }}<span style="font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-left:7px">{{ t.count }}</span></button>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px">
+      <sc-for list="{{ libItems }}" as="it" hint-placeholder-count="8">
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:18px 4px;border-bottom:1px solid var(--line)">
+          <span style="{{ it.badge }}">{{ it.kindShort }}</span>
+          <div style="flex:1;min-width:0">
+            <div style="font:400 16px/1.35 var(--serif);margin-bottom:5px;text-wrap:pretty">{{ it.title }}</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.04em">{{ it.meta }}</div>
+          </div>
+          <button onClick="{{ toastOpen }}" style="background:none;border:0;padding:2px;cursor:pointer;color:var(--ink-3);font-family:var(--mono);font-size:11px" style-hover="color:var(--ink)" title="More">···</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sProject }}">
+<section data-screen-label="Project" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+  <div style="max-width:1040px;margin:0 auto">
+    <div style="border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:30px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px">
+      <div style="min-width:0">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:11px">Project · shared with 2 people</div>
+        <h1 style="margin:0 0 10px;font:400 38px/1.06 var(--serif);letter-spacing:-.018em">{{ projectName }}</h1>
+        <p style="margin:0;max-width:62ch;font:400 14px/1.7 var(--sans);color:var(--ink-2);text-wrap:pretty">Tracking whether the 2027 launch claims hold. Everything here is cited; contradictions are flagged rather than smoothed over.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex:0 0 auto">
+        <button onClick="{{ newResearch }}" style="height:33px;padding:0 13px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer" style-hover="background:var(--accent)">Research in project</button>
+        <button onClick="{{ openModal }}" data-modal="rename" style="height:33px;padding:0 13px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 12.5px var(--sans);cursor:pointer">Rename</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:52px;align-items:start">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:11px;border-bottom:1px solid var(--line)">Searches in this project</div>
+        <button onClick="{{ openRecent }}" data-q="How close are solid-state batteries to mass production?" style="display:block;width:100%;text-align:left;padding:17px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font:400 18px/1.35 var(--serif);margin-bottom:6px">How close are solid-state batteries to mass production?</span>
+          <span style="display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3)">Deep research · 34 citations · 2h ago</span>
+        </button>
+        <button onClick="{{ openRecent }}" data-q="Sulfide vs oxide electrolytes on cost per kWh" style="display:block;width:100%;text-align:left;padding:17px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font:400 18px/1.35 var(--serif);margin-bottom:6px">Sulfide vs oxide electrolytes on cost per kWh</span>
+          <span style="display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3)">Quick · 9 citations · yesterday</span>
+        </button>
+        <button onClick="{{ openRecent }}" data-q="Which suppliers can make ceramic separators at volume?" style="display:block;width:100%;text-align:left;padding:17px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font:400 18px/1.35 var(--serif);margin-bottom:6px">Which suppliers can make ceramic separators at volume?</span>
+          <span style="display:block;font-family:var(--mono);font-size:10px;color:var(--ink-3)">Quick · 12 citations · 3 days ago</span>
+        </button>
+
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:32px 0 11px;border-bottom:1px solid var(--line)">Notes</div>
+        <div style="padding:16px 0;border-bottom:1px solid var(--line)">
+          <p style="margin:0 0 8px;font:400 14.5px/1.7 var(--sans);text-wrap:pretty">Open contradiction: Toyota's 2027 window is incompatible with Argonne's cost curve unless separator output is already above 20 GWh — nobody has claimed that publicly.</p>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">You · 14 Aug</span>
+        </div>
+      </div>
+
+      <aside>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:11px;border-bottom:1px solid var(--line)">Saved sources · 8</div>
+        <sc-for list="{{ projectSources }}" as="src" hint-placeholder-count="5">
+          <div style="display:flex;gap:9px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)">
+            <span style="width:16px;height:16px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 8.5px var(--mono);color:var(--ink-2);flex:0 0 16px">{{ src.mark }}</span>
+            <div style="flex:1;min-width:0">
+              <div style="font:400 13px/1.4 var(--serif);margin-bottom:3px">{{ src.title }}</div>
+              <div style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3)">{{ src.domain }} · {{ src.date }}</div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:28px 0 11px;border-bottom:1px solid var(--line)">Documents · 1</div>
+        <button onClick="{{ go }}" data-screen="doc" style="display:block;width:100%;text-align:left;padding:12px 0;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="display:block;font:400 13.5px/1.4 var(--serif)">Solid-State Roadmap 2026.pdf</span>
+          <span style="display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);margin-top:4px">48 pages · 6 answers cited it</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sHistory }}">
+<section data-screen-label="History" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+  <div style="max-width:860px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px">Everything you've asked</div>
+        <h1 style="margin:0;font:400 36px/1.05 var(--serif);letter-spacing:-.016em">History</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input placeholder="Search history…" style="height:33px;width:210px;padding:0 11px;border:1px solid var(--line-2);background:var(--surface);border-radius:2px;font:400 12.5px var(--sans);outline:none" />
+        <button onClick="{{ clearHistory }}" style="height:33px;padding:0 13px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 12.5px var(--sans);cursor:pointer" style-hover="color:var(--accent);border-color:var(--accent)">{{ clearLabel }}</button>
+      </div>
+    </div>
+
+    <sc-if value="{{ historyFull }}">
+    <div>
+      <sc-for list="{{ historyGroups }}" as="g" hint-placeholder-count="3">
+        <div style="padding-top:22px">
+          <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--ink)">
+            <span style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)">{{ g.label }}</span>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">{{ g.count }}</span>
+          </div>
+          <sc-for list="{{ g.items }}" as="h" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:16px;padding:13px 4px;border-bottom:1px solid var(--line)" style-hover="background:var(--sunk)">
+              <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3);flex:0 0 44px">{{ h.time }}</span>
+              <button onClick="{{ openRecent }}" data-q="{{ h.q }}" style="flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:400 15px/1.4 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:var(--accent)">{{ h.q }}</button>
+              <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);flex:0 0 auto">{{ h.mode }}</span>
+              <span style="display:flex;gap:10px;flex:0 0 auto">
+                <button onClick="{{ openModal }}" data-modal="rename" style="background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3)" style-hover="color:var(--ink)">rename</button>
+                <button onClick="{{ openModal }}" data-modal="move" style="background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3)" style-hover="color:var(--ink)">move</button>
+                <button onClick="{{ toastSave }}" style="background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3)" style-hover="color:var(--ink)">save</button>
+                <button onClick="{{ clearToast }}" style="background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3)" style-hover="color:var(--accent)">delete</button>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ historyEmpty }}">
+      <div style="border-top:1px solid var(--ink);padding:60px 0;text-align:center;animation:fadeIn .2s ease-out">
+        <div style="width:26px;height:26px;border:1px solid var(--line-2);border-radius:2px;margin:0 auto 20px"></div>
+        <h2 style="margin:0 0 8px;font:400 22px/1.3 var(--serif)">No history yet</h2>
+        <p style="margin:0 auto 20px;max-width:44ch;font:400 13.5px/1.7 var(--sans);color:var(--ink-2)">Searches appear here the moment you run them, grouped by day. Nothing is shared, and you can delete any entry.</p>
+        <button onClick="{{ newResearch }}" style="height:34px;padding:0 15px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer">Start your first search</button>
+      </div>
+    </sc-if>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sDoc }}">
+<section data-screen-label="Document research" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+
+  <sc-if value="{{ docEmpty }}">
+  <div style="max-width:720px;margin:0 auto">
+    <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px">Document research</div>
+    <h1 style="margin:0 0 10px;font:400 34px/1.1 var(--serif);letter-spacing:-.016em">Ask questions of your own documents</h1>
+    <p style="margin:0 0 28px;font:400 15px/1.7 var(--sans);color:var(--ink-2);max-width:58ch">Answers stay grounded in the file and cite page numbers. You can bring the web in afterwards, and the answer will show which claim came from where.</p>
+    <button onClick="{{ upload }}" style="display:block;width:100%;padding:52px 24px;border:1px dashed var(--line-2);background:var(--sunk);border-radius:3px;cursor:pointer;text-align:center" style-hover="border-color:var(--accent);background:var(--accent-soft)">
+      <span style="display:block;width:28px;height:28px;border:1px solid var(--line-2);border-radius:2px;margin:0 auto 16px"></span>
+      <span style="display:block;font:500 14.5px var(--sans);margin-bottom:6px">Drop a file here, or choose one</span>
+      <span style="display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3)">PDF · DOCX · TXT · PNG · JPG — up to 40 MB</span>
+    </button>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+      <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">Nothing here yet — your documents are private to you.</span>
+      <button onClick="{{ uploadFail }}" style="margin-left:auto;background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3);text-decoration:underline;text-underline-offset:2px" style-hover="color:var(--accent)">demo: unsupported file</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ docUploading }}">
+  <div style="max-width:560px;margin:60px auto 0;animation:fadeIn .2s ease-out">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Reading document</div>
+    <div style="font:400 20px/1.35 var(--serif);margin-bottom:6px">Solid-State Roadmap 2026.pdf</div>
+    <div style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-bottom:18px">indexing 48 pages · {{ uploadPct }}</div>
+    <div style="height:2px;background:var(--line);overflow:hidden"><div style="{{ uploadBar }}"></div></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ docBad }}">
+  <div style="max-width:560px;margin:70px auto 0;text-align:center;animation:fadeIn .2s ease-out">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Unsupported document</div>
+    <h2 style="margin:0 0 8px;font:400 23px/1.3 var(--serif)">We can't read .exe files</h2>
+    <p style="margin:0 auto 20px;max-width:46ch;font:400 13.5px/1.7 var(--sans);color:var(--ink-2)">Nothing was uploaded. Try a PDF, DOCX, TXT or an image — for scanned pages we run OCR automatically.</p>
+    <button onClick="{{ resetDoc }}" style="height:34px;padding:0 15px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer">Choose another file</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ docReady }}">
+  <div style="max-width:1060px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;align-items:start;animation:fadeIn .2s ease-out">
+    <aside>
+      <div style="border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--bg-2) 0 8px,var(--sunk) 8px 16px);height:150px;margin-bottom:14px"></div>
+      <div style="font:400 16px/1.35 var(--serif);margin-bottom:8px">Solid-State Roadmap 2026.pdf</div>
+      <div style="font-family:var(--mono);font-size:10px;line-height:1.9;color:var(--ink-3);padding-bottom:14px;border-bottom:1px solid var(--line)">48 pages · 4.2 MB<br />indexed 18 Aug, 14:02<br />OCR not needed</div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:18px 0 10px">Referenced pages</div>
+      <sc-for list="{{ docPages }}" as="p" hint-placeholder-count="4">
+        <button onClick="{{ toastOpen }}" style="display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:9px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer" style-hover="background:var(--sunk)">
+          <span style="width:26px;height:34px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--bg-2) 0 5px,var(--sunk) 5px 10px);flex:0 0 26px"></span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-family:var(--mono);font-size:10px;color:var(--accent)">p. {{ p.n }}</span>
+            <span style="display:block;font:400 11.5px/1.45 var(--sans);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.label }}</span>
+          </span>
+        </button>
+      </sc-for>
+      <button onClick="{{ resetDoc }}" style="margin-top:16px;background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3);text-decoration:underline;text-underline-offset:2px">replace document</button>
+    </aside>
+
+    <div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:22px">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 7px;border-radius:2px">This document</span>
+        <span style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);padding:3px 7px;border-radius:2px">+ web when useful</span>
+      </div>
+
+      <div style="padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:26px">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px">You asked</div>
+        <h2 style="margin:0;font:400 25px/1.3 var(--serif);letter-spacing:-.01em">Does this roadmap commit to a separator output figure?</h2>
+      </div>
+
+      <p style="margin:0 0 16px;font:400 15.5px/1.75 var(--sans);max-width:64ch;text-wrap:pretty">No — and the omission is consistent. The roadmap gives cell energy density, cycle life and a launch window, but every reference to separator manufacturing is qualified as "capability being established"<button onClick="{{ toastOpen }}" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">p.12</button>. Page 31's capacity table lists pilot output in cells per week, not per month<button onClick="{{ toastOpen }}" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">p.31</button>.</p>
+
+      <div style="border:1px solid var(--line);background:var(--sunk);border-radius:2px;padding:15px 17px;margin-bottom:22px">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px">Quoted from page 12</div>
+        <p style="margin:0;font:400 14.5px/1.65 var(--serif);font-style:italic">"Separator capability is being established at the Teiho pilot facility; volume figures will be disclosed once qualification is complete."</p>
+      </div>
+
+      <p style="margin:0 0 22px;font:400 15.5px/1.75 var(--sans);max-width:64ch;text-wrap:pretty">Compared against the web, that language is more cautious than the public statements made in June<button onMouseEnter="{{ showCite }}" onMouseLeave="{{ hideCite }}" onClick="{{ showCite }}" data-cite="s6" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer" style-hover="background:var(--accent);color:var(--bg)">6</button>, which is worth noting if you're using the document as a commitment.</p>
+
+      <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--surface);border-radius:3px;padding:7px 8px 7px 15px">
+        <input placeholder="Ask about this document…" style="flex:1;border:0;background:none;outline:none;font:400 14px var(--sans);height:30px" />
+        <button onClick="{{ toastOpen }}" style="height:30px;padding:0 13px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer">Ask</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ sSettings }}">
+<section data-screen-label="Settings" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+  <div style="max-width:660px;margin:0 auto">
+    <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px">Nima Rahimi · Pro</div>
+    <h1 style="margin:0 0 34px;font:400 34px/1.06 var(--serif);letter-spacing:-.016em">Settings</h1>
+
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:10px;border-bottom:1px solid var(--ink)">Appearance</div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">Dark mode</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">A separate palette, not an inversion — warm blacks, softened accent.</div></div>
+      <button onClick="{{ toggleTheme }}" role="switch" style="{{ switchTrack }}">
+        <span style="{{ switchKnob }}"></span>
+      </button>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">Reading width</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">Answers cap at 66 characters per line.</div></div>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);border:1px solid var(--line);padding:5px 9px;border-radius:2px">Comfortable</span>
+    </div>
+
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:30px 0 10px;border-bottom:1px solid var(--ink)">Research</div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">Default mode</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">Deep Research is available on every query with ⌘⇧D.</div></div>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--ink-2);border:1px solid var(--line);padding:5px 9px;border-radius:2px">{{ mode }}</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">Citations</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">Numbered inline, with hover previews. Turning this off hides previews only.</div></div>
+      <span style="font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--accent);padding:5px 9px;border-radius:2px">On</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">Excluded domains</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">Two domains never appear in your sources.</div></div>
+      <button onClick="{{ toastOpen }}" style="background:none;border:1px solid var(--line);padding:5px 9px;border-radius:2px;font-family:var(--mono);font-size:11px;color:var(--ink-2);cursor:pointer" style-hover="color:var(--ink)">Manage</button>
+    </div>
+
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:30px 0 10px;border-bottom:1px solid var(--ink)">Data</div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">History</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">212 searches kept. Deleting is immediate and permanent.</div></div>
+      <button onClick="{{ go }}" data-screen="history" style="background:none;border:1px solid var(--line);padding:5px 9px;border-radius:2px;font-family:var(--mono);font-size:11px;color:var(--ink-2);cursor:pointer" style-hover="color:var(--ink)">Open</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;padding:16px 2px;border-bottom:1px solid var(--line)">
+      <div style="flex:1"><div style="font:500 14px var(--sans);margin-bottom:3px">Interface states</div><div style="font:400 12.5px/1.6 var(--sans);color:var(--ink-2)">Every empty and error state in this product, in one place.</div></div>
+      <button onClick="{{ go }}" data-screen="states" style="background:none;border:1px solid var(--line);padding:5px 9px;border-radius:2px;font-family:var(--mono);font-size:11px;color:var(--ink-2);cursor:pointer" style-hover="color:var(--ink)">View</button>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ sStates }}">
+<section data-screen-label="States" style="flex:1;padding:52px 48px 90px;animation:fadeIn .2s ease-out">
+  <div style="max-width:1080px;margin:0 auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px">Reference</div>
+        <h1 style="margin:0;font:400 32px/1.06 var(--serif);letter-spacing:-.016em">Empty &amp; error states</h1>
+      </div>
+      <button onClick="{{ go }}" data-screen="settings" style="height:32px;padding:0 13px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 12.5px var(--sans);cursor:pointer">Back to settings</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+      <sc-for list="{{ stateCards }}" as="c" hint-placeholder-count="12">
+        <div style="border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:20px 18px;display:flex;flex-direction:column;min-height:184px">
+          <span style="{{ c.tag }}">{{ c.kind }}</span>
+          <span style="display:block;width:20px;height:20px;border:1px solid var(--line-2);border-radius:2px;margin:16px 0 14px"></span>
+          <div style="font:400 17px/1.3 var(--serif);margin-bottom:7px;text-wrap:pretty">{{ c.title }}</div>
+          <p style="margin:0 0 14px;font:400 12.5px/1.65 var(--sans);color:var(--ink-2);flex:1;text-wrap:pretty">{{ c.body }}</p>
+          <button onClick="{{ toastOpen }}" style="align-self:flex-start;height:28px;padding:0 11px;border-radius:2px;background:none;border:1px solid var(--line-2);font:400 11.5px var(--sans);color:var(--ink);cursor:pointer" style-hover="border-color:var(--accent);color:var(--accent)">{{ c.cta }}</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</sc-if>
+  </main>
+</div>
+</sc-if>
+
+<sc-if value="{{ mobileOn }}">
+<div data-screen-label="Mobile" style="min-height:100vh;background:var(--bg-2);padding:34px 20px 60px;animation:fadeIn .2s ease-out">
+  <div style="max-width:980px;margin:0 auto 26px;display:flex;align-items:center;gap:12px">
+    <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)">Cairn · mobile</span>
+    <span style="flex:1;height:1px;background:var(--line)"></span>
+    <button onClick="{{ toggleTheme }}" style="height:30px;padding:0 11px;border-radius:2px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2);font:400 12px var(--sans);cursor:pointer">Theme</button>
+    <button onClick="{{ toggleMobile }}" style="height:30px;padding:0 12px;border-radius:2px;background:var(--ink);border:0;color:var(--bg);font:500 12px var(--sans);cursor:pointer">Back to desktop</button>
+  </div>
+
+  <div style="display:flex;justify-content:center">
+  <div style="width:392px;height:812px;border:11px solid #100F0C;border-radius:46px;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 40px 90px -40px rgba(16,15,12,.6)">
+    <div style="height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font:500 11.5px var(--mono);color:var(--ink-2)"><span>9:41</span><span style="width:56px;height:5px;border-radius:9px;background:var(--line-2)"></span><span>100%</span></div>
+
+    <div style="height:718px;overflow-y:auto;overflow-x:hidden;position:relative">
+
+      <sc-if value="{{ mHome }}">
+      <div style="padding:14px 20px 40px;animation:fadeIn .18s ease-out">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:30px">
+          <span style="display:flex;flex-direction:column;gap:2px;align-items:center">
+            <span style="display:block;width:6px;height:6px;background:var(--accent);border-radius:1px"></span>
+            <span style="display:block;width:11px;height:4px;background:var(--ink);border-radius:1px"></span>
+            <span style="display:block;width:16px;height:4px;background:var(--ink);border-radius:1px"></span>
+          </span>
+          <span style="font:500 15px var(--sans)">Cairn</span>
+          <span style="margin-left:auto;width:26px;height:26px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 10px var(--mono);color:var(--ink-2)">NR</span>
+        </div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">Your research desk</div>
+        <h1 style="margin:0 0 22px;font:400 33px/1.06 var(--serif);letter-spacing:-.016em">Ask better questions.</h1>
+        <div style="border:1px solid var(--line-2);background:var(--surface);border-radius:3px;margin-bottom:26px">
+          <textarea value="{{ query }}" onChange="{{ setQuery }}" rows="2" placeholder="Ask anything…" style="display:block;width:100%;border:0;background:none;resize:none;padding:14px 14px 4px;font:400 15.5px/1.5 var(--sans);outline:none"></textarea>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 10px 9px 12px;border-top:1px solid var(--line)">
+            <span style="display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--sans);border:1px solid var(--line-2);border-radius:2px;padding:4px 8px"><span style="width:4px;height:4px;border-radius:1px;background:var(--accent)"></span>{{ mode }}</span>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">Attach</span>
+            <button onClick="{{ mSearch }}" style="margin-left:auto;height:30px;padding:0 14px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer">Search</button>
+          </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:9px;border-bottom:1px solid var(--ink)">Trending now</div>
+        <sc-for list="{{ trending }}" as="t" hint-placeholder-count="5">
+          <button onClick="{{ mSearch }}" style="display:flex;gap:10px;width:100%;text-align:left;padding:13px 2px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer">
+            <span style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3);padding-top:3px">{{ t.n }}</span>
+            <span style="flex:1;font:400 14.5px/1.45 var(--serif);text-wrap:pretty">{{ t.q }}</span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ mAnswer }}">
+      <div style="padding:14px 20px 96px;animation:fadeIn .18s ease-out">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <button onClick="{{ mGo }}" data-m="home" style="background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--ink-2)">←</button>
+          <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Quick · 10 sources</span>
+          <button onClick="{{ toastSave }}" style="margin-left:auto;background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-3)">save</button>
+        </div>
+        <h1 style="margin:0 0 20px;font:400 25px/1.24 var(--serif);letter-spacing:-.012em;text-wrap:pretty">How close are solid-state batteries to mass production?</h1>
+        <div style="border-top:1px solid var(--ink);padding-top:13px;margin-bottom:22px">
+          <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px">Short answer</div>
+          <p style="margin:0;font:400 17px/1.6 var(--serif);text-wrap:pretty">Not before 2028 for real volume. Pilot lines make hundreds of cells a month; an automotive line needs about a million.</p>
+        </div>
+        <h2 style="margin:0 0 10px;font:400 20px/1.3 var(--serif)">Where it stands</h2>
+        <p style="margin:0 0 16px;font:400 15px/1.72 var(--sans);text-wrap:pretty">Cell performance is no longer the open question — 800 cycles at 4C has been demonstrated<button onClick="{{ showCite }}" data-cite="s1" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer">1</button>. The catch is stack pressure: at realistic pressures interfacial resistance rises sixfold<button onClick="{{ showCite }}" data-cite="s9" style="vertical-align:super;margin-left:2px;font:500 9.5px var(--mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:2px;padding:1px 4px;cursor:pointer">9</button>.</p>
+        <div style="border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:14px 0;margin-bottom:20px">
+          <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:7px">Key fact</div>
+          <div style="font:400 15px/1.55 var(--serif)">Pilot: hundreds of cells a month. Automotive: about one million, per line.</div>
+        </div>
+        <button onClick="{{ mDrawerToggle }}" style="display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:1px solid var(--line-2);background:var(--sunk);border-radius:2px;cursor:pointer;margin-bottom:24px">
+          <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)">Sources</span>
+          <span style="font:400 13px var(--sans);color:var(--ink);flex:1;text-align:left">4 primary · 3 research · 3 news</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">↑</span>
+        </button>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:9px;border-bottom:1px solid var(--ink)">Keep going</div>
+        <sc-for list="{{ followUps }}" as="f" hint-placeholder-count="4">
+          <button style="display:flex;gap:11px;width:100%;text-align:left;padding:13px 2px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;font:400 14.5px/1.4 var(--serif)">
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">→</span>
+            <span style="flex:1;text-wrap:pretty">{{ f.q }}</span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ mDiscoverOn }}">
+      <div style="padding:14px 20px 40px;animation:fadeIn .18s ease-out">
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">18 August 2026</div>
+        <h1 style="margin:0 0 20px;font:400 30px/1.05 var(--serif);letter-spacing:-.016em">Discover</h1>
+        <div style="height:150px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--bg-2) 0 8px,var(--sunk) 8px 16px);margin-bottom:14px"></div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px">Science · 14 sources</div>
+        <h2 style="margin:0 0 8px;font:400 23px/1.2 var(--serif);text-wrap:pretty">The quiet reason fusion timelines finally converged</h2>
+        <p style="margin:0 0 22px;font:400 14px/1.7 var(--sans);color:var(--ink-2)">Three teams, the same magnet result, eleven weeks apart. A manufacturing story, not a physics one.</p>
+        <sc-for list="{{ trending }}" as="t" hint-placeholder-count="5">
+          <div style="padding:13px 2px;border-bottom:1px solid var(--line);font:400 15px/1.4 var(--serif);text-wrap:pretty">{{ t.q }}</div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ mLib }}">
+      <div style="padding:14px 20px 40px;animation:fadeIn .18s ease-out">
+        <h1 style="margin:0 0 6px;font:400 30px/1.05 var(--serif);letter-spacing:-.016em">Library</h1>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--ink-3);margin-bottom:22px">48 items · 4 projects</div>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-bottom:9px;border-bottom:1px solid var(--ink)">Projects</div>
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px 2px;border-bottom:1px solid var(--line)">
+            <span style="width:5px;height:5px;border-radius:1px;background:var(--line-2)"></span>
+            <span style="flex:1;font:400 15.5px var(--serif)">{{ p.name }}</span>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--ink-3)">{{ p.count }}</span>
+          </div>
+        </sc-for>
+        <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:26px 0 9px;border-bottom:1px solid var(--ink)">Recent</div>
+        <sc-for list="{{ libItems }}" as="it" hint-placeholder-count="6">
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 2px;border-bottom:1px solid var(--line)">
+            <span style="{{ it.badge }}">{{ it.kindShort }}</span>
+            <div style="flex:1;min-width:0">
+              <div style="font:400 14.5px/1.35 var(--serif);margin-bottom:4px;text-wrap:pretty">{{ it.title }}</div>
+              <div style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3)">{{ it.meta }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ mDrawerOpen }}">
+        <div style="position:absolute;left:0;right:0;bottom:0;top:0;background:rgba(20,19,16,.3);z-index:20" onClick="{{ mDrawerToggle }}"></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;z-index:21;max-height:76%;overflow-y:auto;background:var(--surface);border-top:1px solid var(--line-2);border-radius:14px 14px 0 0;padding:12px 18px 26px;animation:riseIn .22s cubic-bezier(.2,.7,.2,1) both">
+          <div style="width:38px;height:4px;border-radius:9px;background:var(--line-2);margin:0 auto 14px"></div>
+          <div style="display:flex;align-items:baseline;gap:9px;padding-bottom:10px;border-bottom:1px solid var(--line-2)">
+            <span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)">Sources</span>
+            <span style="font-family:var(--mono);font-size:9.5px;color:var(--ink-3)">10</span>
+            <button onClick="{{ mDrawerToggle }}" style="margin-left:auto;background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--ink-3)">close</button>
+          </div>
+          <sc-for list="{{ allSources }}" as="src" hint-placeholder-count="10">
+            <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <span style="width:15px;height:15px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 8px var(--mono);color:var(--ink-2)">{{ src.mark }}</span>
+                <span style="font-family:var(--mono);font-size:10px;color:var(--ink-2)">{{ src.domain }}</span>
+                <span style="margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--ink-3)">{{ src.date }}</span>
+              </div>
+              <div style="font:400 13.5px/1.4 var(--serif)">{{ src.title }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mHome }}">
+        <button onClick="{{ mSearch }}" style="position:absolute;right:18px;bottom:18px;width:50px;height:50px;border-radius:99px;background:var(--accent);border:0;color:#fff;font:400 22px/1 var(--sans);cursor:pointer;box-shadow:0 12px 26px -12px rgba(156,74,47,.8);z-index:15" title="New search">+</button>
+      </sc-if>
+    </div>
+
+    <div style="height:60px;border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);align-items:center">
+      <button onClick="{{ mGo }}" data-m="home" style="{{ mNavHome }}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.4"></circle><line x1="10.4" y1="10.4" x2="14" y2="14" stroke="currentColor" stroke-width="1.4"></line></svg>
+        Search
+      </button>
+      <button onClick="{{ mGo }}" data-m="discover" style="{{ mNavDiscover }}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.6" y="2.6" width="10.8" height="10.8" transform="rotate(45 8 8)" stroke="currentColor" stroke-width="1.4"></rect></svg>
+        Discover
+      </button>
+      <button onClick="{{ mGo }}" data-m="library" style="{{ mNavLib }}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" stroke="currentColor" stroke-width="1.4"></rect><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.4"></line></svg>
+        Library
+      </button>
+      <button onClick="{{ mGo }}" data-m="answer" style="{{ mNavAnswer }}">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-width="1.4"></rect><line x1="5" y1="6.5" x2="11" y2="6.5" stroke="currentColor" stroke-width="1.4"></line><line x1="5" y1="9.5" x2="9" y2="9.5" stroke="currentColor" stroke-width="1.4"></line></svg>
+        Answer
+      </button>
+    </div>
+  </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cite }}">
+  <div style="position:fixed;z-index:90;width:330px;animation:fadeIn .12s ease-out;{{ citePos }}" onMouseEnter="{{ holdCite }}" onMouseLeave="{{ hideCite }}">
+    <div style="border:1px solid var(--line-2);background:var(--surface);border-radius:3px;box-shadow:0 14px 40px -18px rgba(26,24,21,.4),0 2px 6px -4px rgba(26,24,21,.3);padding:14px 15px 12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="width:17px;height:17px;border-radius:2px;background:var(--bg-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:500 9px var(--mono);color:var(--ink-2)">{{ cite.mark }}</span>
+        <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-2)">{{ cite.domain }}</span>
+        <span style="width:3px;height:3px;border-radius:9px;background:var(--line-2)"></span>
+        <span style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3)">{{ cite.date }}</span>
+        <span style="margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">{{ cite.type }}</span>
+      </div>
+      <div style="font:500 14.5px/1.35 var(--serif);letter-spacing:.005em;margin-bottom:6px">{{ cite.title }}</div>
+      <p style="margin:0 0 12px;font:400 12.5px/1.6 var(--sans);color:var(--ink-2);text-wrap:pretty">{{ cite.excerpt }}</p>
+      <div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
+        <button onClick="{{ toastOpen }}" style="height:27px;padding:0 11px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 11.5px var(--sans);cursor:pointer">Open source</button>
+        <button onClick="{{ toastSave }}" style="height:27px;padding:0 11px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 11.5px var(--sans);cursor:pointer" style-hover="color:var(--ink)">Save</button>
+        <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-3)">cited {{ cite.cited }}×</span>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ toast }}">
+  <div role="status" style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid var(--line-2);background:var(--surface);border-radius:3px;box-shadow:0 16px 40px -20px rgba(26,24,21,.45);animation:riseIn .18s ease-out">
+    <span style="width:5px;height:5px;border-radius:9px;background:var(--good)"></span>
+    <span style="font:400 12.5px var(--sans);color:var(--ink)">{{ toast }}</span>
+    <button onClick="{{ clearToast }}" style="background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:14px;line-height:1;padding:0 0 0 6px">×</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ modal }}">
+  <div style="position:fixed;inset:0;z-index:100;background:rgba(20,19,16,.34);display:flex;align-items:center;justify-content:center;animation:fadeIn .14s ease-out" onClick="{{ closeModal }}">
+    <div style="width:430px;max-width:92vw;border:1px solid var(--line-2);background:var(--surface);border-radius:3px;box-shadow:0 30px 70px -30px rgba(20,19,16,.6);padding:22px 22px 18px;animation:riseIn .18s ease-out" onClick="{{ stop }}">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px">{{ modal.kind }}</div>
+      <h2 style="margin:0 0 6px;font:400 21px/1.2 var(--serif)">{{ modal.title }}</h2>
+      <p style="margin:0 0 16px;font:400 13px/1.6 var(--sans);color:var(--ink-2)">{{ modal.body }}</p>
+      <input placeholder="{{ modal.placeholder }}" style="width:100%;height:38px;padding:0 12px;border:1px solid var(--line-2);background:var(--bg);border-radius:2px;font:400 13.5px var(--sans);margin-bottom:16px" />
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button onClick="{{ closeModal }}" style="height:34px;padding:0 14px;border-radius:2px;background:none;border:1px solid var(--line);color:var(--ink-2);font:400 12.5px var(--sans);cursor:pointer">Cancel</button>
+        <button onClick="{{ confirmModal }}" style="height:34px;padding:0 14px;border-radius:2px;background:var(--ink);color:var(--bg);border:0;font:500 12.5px var(--sans);cursor:pointer">{{ modal.cta }}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#9C4A2F&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Identity&quot;,&quot;options&quot;:[&quot;#9C4A2F&quot;,&quot;#1F5C4A&quot;,&quot;#2E4A7D&quot;,&quot;#6B4E8F&quot;]},&quot;startDark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Identity&quot;},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;answer&quot;,&quot;discover&quot;,&quot;library&quot;,&quot;project&quot;,&quot;history&quot;,&quot;doc&quot;,&quot;settings&quot;,&quot;states&quot;],&quot;section&quot;:&quot;Prototype&quot;},&quot;defaultMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Quick&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;Quick&quot;,&quot;Deep Research&quot;],&quot;section&quot;:&quot;Prototype&quot;},&quot;citationPreviews&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light', screen: 'home', query: '', mode: 'Quick', phase: 'idle', stage: 0, srcCount: 0,
+    panel: true, mobile: false, mScreen: 'home', mDrawer: false, cite: null, citeX: 0, citeY: 0,
+    toast: '', modal: null, modeOpen: false, libTab: 'All', evidence: false, saved: {}, deep: false,
+    deepStep: 0, elapsed: 0, historyEmpty: false, doc: 'empty', uploadPct: 0, project: 'batteries',
+    composerFocus: false, states: false, sectionsOpen: {}
+  };
+
+  sampleQ = 'How close are solid-state batteries to mass production?';
+
+  projects = [
+    { id: 'batteries', name: 'Solid-State Batteries', count: 14 },
+    { id: 'persian', name: 'Persian Literature', count: 9 },
+    { id: 'competitor', name: 'Competitor Analysis', count: 6 },
+    { id: 'dsa', name: 'Learning DSA', count: 21 }
+  ];
+
+  recent = [
+    { q: 'How close are solid-state batteries to mass production?' },
+    { q: 'Sulfide vs oxide electrolytes on cost per kWh' },
+    { q: 'Who translated Hafez into English first?' },
+    { q: 'Why did grid storage prices fall in 2025?' },
+    { q: 'Amortized analysis of union-find' }
+  ];
+
+  sources = [
+    { id: 's1', mark: '1', domain: 'nature.com', type: 'Peer-reviewed', group: 'Primary sources', date: 'Mar 2026', rel: 96, cited: 4, title: 'Sulfide-electrolyte cells sustain 800 cycles at 4C in pouch format', excerpt: 'Full pouch cells retained 82% capacity after 800 cycles at 4C, but the authors note stack pressure of 2 MPa was maintained throughout, which no automotive pack currently provides.' },
+    { id: 's2', mark: '2', domain: 'anl.gov', type: 'Lab report', group: 'Primary sources', date: 'Jan 2026', rel: 93, cited: 3, title: 'Dry-room cost modelling for sulfide solid electrolyte production', excerpt: 'Argonne\u2019s BatPaC update puts electrolyte separator cost at $18–34/m² at 2 GWh scale, falling to $7/m² only above 20 GWh — the single largest swing factor in pack cost.' },
+    { id: 's3', mark: '3', domain: 'quantumscape.com', type: 'Company filing', group: 'Primary sources', date: 'Jul 2026', rel: 88, cited: 2, title: 'Q2 2026 shareholder letter: Cobra separator process at B-sample volume', excerpt: 'The company reports Cobra-process separators running at pilot volume and B1 samples shipped to a second OEM, without disclosing yield or cells-per-day figures.' },
+    { id: 's4', mark: '4', domain: 'spectrum.ieee.org', type: 'Analysis', group: 'Research', date: 'Feb 2026', rel: 91, cited: 3, title: 'Why solid-state battery timelines keep slipping', excerpt: 'Every announced start-of-production date since 2020 has moved right by an average of 2.3 years. The pattern is not chemistry failure — it is the absence of manufacturing equipment at scale.' },
+    { id: 's5', mark: '5', domain: 'about.bnef.com', type: 'Market data', group: 'Research', date: 'Dec 2025', rel: 84, cited: 2, title: 'Lithium-ion battery pack price survey 2025', excerpt: 'Volume-weighted average pack prices reached $109/kWh, a 14% year-on-year decline, raising the cost bar any new chemistry has to clear.' },
+    { id: 's6', mark: '6', domain: 'reuters.com', type: 'News', group: 'News', date: 'Jun 2026', rel: 87, cited: 2, title: 'Toyota shifts solid-state pilot line to Teiho plant, holds 2027 target', excerpt: 'The pilot line will produce cells for validation vehicles from late 2026, with executives repeating a 2027–2028 window for limited commercial launch.' },
+    { id: 's7', mark: '7', domain: 'asia.nikkei.com', type: 'News', group: 'News', date: 'May 2026', rel: 79, cited: 1, title: 'Samsung SDI ships oxide-based samples to two automakers', excerpt: 'Samples from the Suwon pilot line target 900 Wh/L; mass production guidance remains 2027 for premium segments only.' },
+    { id: 's8', mark: '8', domain: 'energy.gov', type: 'Government', group: 'Reference', date: 'Apr 2026', rel: 81, cited: 2, title: 'Vehicle Technologies Office: 2026 battery cost and performance targets', excerpt: 'The office holds a $60/kWh cell target for 2030 and lists solid-state manufacturing readiness at TRL 5–6.' },
+    { id: 's9', mark: '9', domain: 'cell.com', type: 'Peer-reviewed', group: 'Research', date: 'Feb 2026', rel: 86, cited: 2, title: 'Interfacial resistance in halide electrolytes under low stack pressure', excerpt: 'Interfacial resistance rose 6× when stack pressure dropped from 2 MPa to 0.2 MPa, isolating pressure management as the dominant engineering constraint.' },
+    { id: 's10', mark: '10', domain: 'wikipedia.org', type: 'Encyclopedia', group: 'Reference', date: 'Jul 2026', rel: 62, cited: 1, title: 'Solid-state battery', excerpt: 'Overview of cell architectures, electrolyte families (sulfide, oxide, polymer, halide) and the commercial landscape as of mid-2026.' }
+  ];
+
+  trending = [
+    { n: '01', q: 'What is actually in the EU AI Act\u2019s August 2026 obligations?' },
+    { n: '02', q: 'Has weight-loss drug demand peaked?' },
+    { n: '03', q: 'Why are container rates falling while volumes rise?' },
+    { n: '04', q: 'Does the four-day week survive contact with manufacturing?' },
+    { n: '05', q: 'What did Webb find in the first galaxies, restated plainly?' }
+  ];
+
+  followUps = [
+    { q: 'Compare sulfide and oxide electrolytes on cost per kWh' },
+    { q: 'What are the main criticisms of Toyota\u2019s 2027 target?' },
+    { q: 'Explain solid-state electrolytes for a beginner' },
+    { q: 'What changed in the last six months?' }
+  ];
+
+  stages = [
+    { label: 'Understanding question', note: 'Parsed intent: timeline estimate, manufacturing readiness' },
+    { label: 'Searching the web', note: '4 queries across news, journals, filings' },
+    { label: 'Reviewing sources', note: '10 of 34 results kept after relevance filtering' },
+    { label: 'Comparing evidence', note: 'Reconciling 3 conflicting production dates' },
+    { label: 'Preparing synthesis', note: 'Structuring answer with inline citations' }
+  ];
+
+  deepSteps = [
+    { label: 'Decomposing the question', note: 'Four sub-questions identified' },
+    { label: 'Sub-question 1 — technical readiness', note: '11 sources · 3 peer-reviewed' },
+    { label: 'Sub-question 2 — manufacturing cost', note: '9 sources · 2 cost models' },
+    { label: 'Sub-question 3 — announced OEM timelines', note: '8 sources · 4 primary filings' },
+    { label: 'Sub-question 4 — competing chemistries', note: '6 sources' },
+    { label: 'Cross-checking contradictions', note: '3 disagreements resolved, 1 left open' },
+    { label: 'Writing report', note: '6 sections · 34 citations' }
+  ];
+
+  libAll = [
+    { kind: 'Answer', title: 'How close are solid-state batteries to mass production?', meta: 'Deep research · 34 citations · 2h ago' },
+    { kind: 'Source', title: 'Sulfide-electrolyte cells sustain 800 cycles at 4C', meta: 'nature.com · peer-reviewed · Mar 2026' },
+    { kind: 'Search', title: 'Why did grid storage prices fall in 2025?', meta: 'Quick · 11 citations · yesterday' },
+    { kind: 'Document', title: 'Solid-State Roadmap 2026.pdf', meta: '48 pages · 6 answers cited it' },
+    { kind: 'Answer', title: 'Who first translated Hafez into English?', meta: 'Quick · 9 citations · 3 days ago' },
+    { kind: 'Source', title: 'Why solid-state battery timelines keep slipping', meta: 'spectrum.ieee.org · analysis · Feb 2026' },
+    { kind: 'Project', title: 'Competitor Analysis', meta: '6 items · edited last week' },
+    { kind: 'Search', title: 'Amortized analysis of union-find', meta: 'Quick · 7 citations · last week' },
+    { kind: 'Document', title: 'Interview notes — supplier call.docx', meta: '12 pages · private' },
+    { kind: 'Source', title: 'Vehicle Technologies Office 2026 targets', meta: 'energy.gov · government · Apr 2026' }
+  ];
+
+  historyGroups = [
+    { label: 'Today', count: '6', items: [
+      { time: '14:02', q: 'How close are solid-state batteries to mass production?', mode: 'Deep' },
+      { time: '13:41', q: 'Which suppliers can make ceramic separators at volume?', mode: 'Quick' },
+      { time: '11:15', q: 'What is a realistic stack pressure in a production pack?', mode: 'Quick' }
+    ] },
+    { label: 'Yesterday', count: '4', items: [
+      { time: '18:26', q: 'Sulfide vs oxide electrolytes on cost per kWh', mode: 'Quick' },
+      { time: '09:50', q: 'Why did grid storage prices fall in 2025?', mode: 'Quick' }
+    ] },
+    { label: 'This week', count: '19', items: [
+      { time: 'Sat', q: 'Who translated Hafez into English first?', mode: 'Quick' },
+      { time: 'Fri', q: 'Amortized analysis of union-find, with examples', mode: 'Quick' }
+    ] },
+    { label: 'Older', count: '183', items: [
+      { time: 'Jul', q: 'What changed in EU battery regulation in 2025?', mode: 'Deep' }
+    ] }
+  ];
+
+  componentDidMount() {
+    const p = this.props || {};
+    const next = {};
+    if (p.startScreen && p.startScreen !== 'home') next.screen = p.startScreen;
+    if (p.defaultMode) next.mode = p.defaultMode;
+    if (p.startDark) next.theme = 'dark';
+    if (Object.keys(next).length) this.setState(next, this.applyTheme); else this.applyTheme();
+    if (p.startScreen === 'answer') this.setState({ phase: 'answer', srcCount: 10, query: this.sampleQ });
+    if (p.startScreen === 'doc') this.setState({ doc: 'ready' });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+  }
+  componentWillUnmount() { this.clear(); window.removeEventListener('resize', this.onResize); }
+
+  onResize = () => {
+    const vw = window.innerWidth || 1440;
+    const next = { vw: vw };
+    if (!this._panelManual) next.panel = vw >= 1180;
+    this.setState(next);
+  };
+  clear() { [this._t, this._e, this._c].forEach(t => t && clearInterval(t)); }
+  applyTheme = () => {
+    {
+      const r = document.documentElement;
+      r.setAttribute('data-theme', this.state.theme);
+      const a = (this.props || {}).accent;
+      if (a && a.toLowerCase() !== '#9c4a2f') {
+        const dark = this.state.theme === 'dark';
+        const base = dark ? 'color-mix(in oklab, ' + a + ' 62%, #fff)' : a;
+        r.style.setProperty('--accent', base);
+        r.style.setProperty('--accent-2', dark ? 'color-mix(in oklab, ' + a + ' 48%, #fff)' : 'color-mix(in oklab, ' + a + ' 82%, #fff)');
+        r.style.setProperty('--accent-soft', dark ? 'color-mix(in oklab, ' + a + ' 22%, #141310)' : 'color-mix(in oklab, ' + a + ' 12%, #fff)');
+      } else {
+        r.style.removeProperty('--accent');
+        r.style.removeProperty('--accent-2');
+        r.style.removeProperty('--accent-soft');
+      }
+    }
+  };
+
+  toggleTheme = () => this.setState(s => ({ theme: s.theme === 'light' ? 'dark' : 'light' }), this.applyTheme);
+  toggleMobile = () => this.setState(s => ({ mobile: !s.mobile }));
+  stop = e => e.stopPropagation();
+
+  go = e => {
+    const screen = e.currentTarget.dataset.screen;
+    this.setState({ screen, modeOpen: false, cite: null });
+    try { window.scrollTo(0, 0); } catch (err) {}
+  };
+  openProject = e => this.setState({ screen: 'project', project: e.currentTarget.dataset.id });
+  openRecent = e => { this.setState({ query: e.currentTarget.dataset.q }); this.run(e.currentTarget.dataset.q, false); };
+  newResearch = () => { this.clear(); this.setState({ screen: 'home', phase: 'idle', query: '', deep: false, cite: null }); };
+  setQuery = e => this.setState({ query: e.target.value });
+  onKey = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.submit(); } };
+  focusOn = () => this.setState({ composerFocus: true });
+  focusOff = () => setTimeout(() => this.setState({ composerFocus: false }), 130);
+  pickMode = e => this.setState({ mode: e.currentTarget.dataset.mode, modeOpen: false });
+  toggleModes = () => this.setState(s => ({ modeOpen: !s.modeOpen }));
+  useSuggestion = e => { const q = e.currentTarget.dataset.q; this.setState({ query: q }); this.run(q, this.state.mode === 'Deep Research'); };
+
+  submit = () => this.run((this.state.query || '').trim() || this.sampleQ, this.state.mode === 'Deep Research');
+
+  run(q, deep) {
+    this.clear();
+    if (/offline|no network/i.test(q)) { this.setState({ screen: 'answer', query: q, phase: 'error', errorKind: 'network' }); return; }
+    const wideEnough = (this.state.vw || window.innerWidth || 1440) >= 1180;
+    this.setState({ query: q, deep: !!deep, cite: null, composerFocus: false, panel: this._panelManual ? this.state.panel : wideEnough });
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (deep) {
+      this.setState({ screen: 'deep', deepStep: 0, elapsed: 0, srcCount: 0 });
+      this._e = setInterval(() => this.setState(s => ({ elapsed: s.elapsed + 1 })), 1000);
+      this._t = setInterval(() => {
+        this.setState(s => {
+          const n = s.deepStep + 1;
+          if (n >= this.deepSteps.length) { this.clear(); return { deepStep: this.deepSteps.length, screen: 'answer', phase: 'answer', srcCount: 10 }; }
+          return { deepStep: n, srcCount: Math.min(10, n * 2) };
+        });
+      }, 1100);
+    } else {
+      this.setState({ screen: 'answer', phase: 'searching', stage: 0, srcCount: 0 });
+      this._t = setInterval(() => {
+        this.setState(s => {
+          const n = s.stage + 1;
+          if (n >= this.stages.length) { this.clear(); return { stage: this.stages.length, phase: 'answer', srcCount: 10 }; }
+          return { stage: n, srcCount: Math.min(10, n * 3) };
+        });
+      }, 780);
+    }
+  }
+
+  retry = () => this.run(this.sampleQ, false);
+  followUp = e => this.run(e.currentTarget.dataset.q, false);
+  togglePanel = () => { this._panelManual = true; this.setState(s => ({ panel: !s.panel })); };
+  toggleEvidence = () => this.setState(s => ({ evidence: !s.evidence }));
+
+  showCite = e => {
+    if ((this.props || {}).citationPreviews === false) return;
+    const id = e.currentTarget.dataset.cite;
+    const src = this.sources.find(s => s.id === id);
+    const r = e.currentTarget.getBoundingClientRect();
+    const below = r.bottom + 230 < window.innerHeight;
+    this.setState({
+      cite: src,
+      citeY: below ? Math.round(r.bottom + 8) : Math.round(r.top - 8),
+      citeX: Math.min(Math.round(r.left - 12), window.innerWidth - 350),
+      citeBelow: below
+    });
+  };
+  holdCite = () => { if (this._c) { clearTimeout(this._c); this._c = null; } };
+  hideCite = () => { this._c = setTimeout(() => this.setState({ cite: null }), 140); };
+
+  notify = msg => { this.setState({ toast: msg }); clearTimeout(this._n); this._n = setTimeout(() => this.setState({ toast: '' }), 2400); };
+  clearToast = () => this.setState({ toast: '' });
+  toastSave = () => this.notify('Saved to Library · Solid-State Batteries');
+  toastOpen = () => this.notify('Opening source in a new tab');
+  saveSource = e => { const id = e.currentTarget.dataset.id; this.setState(s => ({ saved: Object.assign({}, s.saved, { [id]: !s.saved[id] }) })); this.notify(this.state.saved[id] ? 'Removed from saved sources' : 'Source saved'); };
+
+  openModal = e => {
+    const kind = e.currentTarget.dataset.modal;
+    const map = {
+      project: { kind: 'New project', title: 'Name this project', body: 'Projects group searches, answers and sources. You can move existing research in afterwards.', placeholder: 'e.g. Battery supply chain', cta: 'Create project' },
+      move: { kind: 'Move to project', title: 'Move this research', body: 'The answer and its 10 sources move together. History keeps a reference.', placeholder: 'Search projects…', cta: 'Move' },
+      rename: { kind: 'Rename', title: 'Rename this search', body: 'Only the title changes. The question and answer stay as they were.', placeholder: 'Solid-state production timeline', cta: 'Save name' }
+    };
+    this.setState({ modal: map[kind] || map.project });
+  };
+  closeModal = () => this.setState({ modal: null });
+  confirmModal = () => { this.setState({ modal: null }); this.notify('Done'); };
+
+  setTab = e => this.setState({ libTab: e.currentTarget.dataset.tab });
+  clearHistory = () => { this.setState(s => ({ historyEmpty: !s.historyEmpty })); };
+  upload = () => {
+    this.setState({ doc: 'uploading', uploadPct: 0 });
+    clearInterval(this._u);
+    this._u = setInterval(() => this.setState(s => {
+      const p = s.uploadPct + 14;
+      if (p >= 100) { clearInterval(this._u); return { uploadPct: 100, doc: 'ready' }; }
+      return { uploadPct: p };
+    }), 180);
+  };
+  uploadFail = () => this.setState({ doc: 'unsupported' });
+  resetDoc = () => this.setState({ doc: 'empty', uploadPct: 0 });
+  mGo = e => this.setState({ mScreen: e.currentTarget.dataset.m, mDrawer: false });
+  mDrawer = () => this.setState(s => ({ mDrawer: !s.mDrawer }));
+  mSearch = () => this.setState({ mScreen: 'answer' });
+
+  mNav(active) {
+    return 'display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:center;background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:' + (active ? 'var(--accent)' : 'var(--ink-3)');
+  }
+
+  navStyle(active) {
+    const narrow = (this.state.vw || 1440) < 1024;
+    return 'display:flex;align-items:center;' + (narrow ? 'justify-content:center;' : '') + 'gap:10px;width:100%;padding:8px 8px;background:' + (active ? 'var(--bg-2)' : 'none') +
+      ';border:0;border-radius:2px;cursor:pointer;text-align:left;font:' + (active ? '500' : '400') + ' 13.5px var(--sans);color:' + (active ? 'var(--ink)' : 'var(--ink-2)');
+  }
+
+  renderVals() {
+    const s = this.state;
+    const crumb = {
+      home: ['Search', 'New research'],
+      answer: ['Answer', s.query || this.sampleQ],
+      deep: ['Deep research', s.query || this.sampleQ],
+      discover: ['Discover', 'Edited daily · 18 August 2026'],
+      library: ['Library', '48 items'],
+      project: ['Project', (this.projects.find(p => p.id === s.project) || {}).name],
+      history: ['History', s.historyEmpty ? 'Empty' : '212 searches'],
+      doc: ['Document', s.doc === 'ready' ? 'Solid-State Roadmap 2026.pdf' : 'Upload a document'],
+      settings: ['Settings', 'Account, appearance, research'],
+      states: ['Settings', 'Interface states']
+    }[s.screen] || ['Search', ''];
+
+    const dec = x => Object.assign({}, x, {
+      relBar: 'position:absolute;left:0;top:0;bottom:0;right:0;transform-origin:left;transform:scaleX(' + (x.rel / 100).toFixed(2) + ');background:var(--accent)',
+      savedLabel: s.saved[x.id] ? 'Saved ✓' : 'Save'
+    });
+    const visible = this.sources.slice(0, s.srcCount).map(dec);
+    const order = ['Primary sources', 'Research', 'News', 'Reference'];
+    const groups = order.map(g => ({ id: g, label: g, items: visible.filter(x => x.group === g) })).filter(g => g.items.length);
+
+    const vw = s.vw || 1440;
+    const wide = vw >= 1024;
+    return {
+      railWide: wide, railNarrow: !wide,
+      railStyle: wide ? '' : 'width:62px;flex:0 0 62px;padding:22px 10px 16px;align-items:stretch',
+      barLeft: wide ? 'left:252px' : 'left:62px',
+      desktop: !s.mobile, mobileOn: s.mobile, theme: s.theme, query: s.query, mode: s.mode,
+      modeOpen: s.modeOpen, composerFocus: s.composerFocus,
+      crumbKind: crumb[0], crumbTitle: crumb[1],
+      navHome: this.navStyle(s.screen === 'home'), navDiscover: this.navStyle(s.screen === 'discover'),
+      navLibrary: this.navStyle(s.screen === 'library'), navHistory: this.navStyle(s.screen === 'history'),
+      navSettings: this.navStyle(s.screen === 'settings' || s.screen === 'states'),
+      projects: this.projects, recent: this.recent, trending: this.trending, followUps: this.followUps,
+      allSources: this.sources.map(dec),
+      sHome: s.screen === 'home', sAnswer: s.screen === 'answer', sDeep: s.screen === 'deep',
+      sDiscover: s.screen === 'discover', sLibrary: s.screen === 'library', sProject: s.screen === 'project',
+      sHistory: s.screen === 'history', sDoc: s.screen === 'doc', sSettings: s.screen === 'settings', sStates: s.screen === 'states',
+      searching: s.phase === 'searching', answered: s.phase === 'answer', errored: s.phase === 'error',
+      deepMode: s.deep, quickMode: !s.deep,
+      stagesView: this.stages.map((st, i) => Object.assign({}, st, {
+        n: String(i + 1).padStart(2, '0'),
+        dot: i < s.stage ? 'width:6px;height:6px;border-radius:9px;background:var(--good)' : i === s.stage ? 'width:6px;height:6px;border-radius:9px;background:var(--accent);animation:breathe 1.1s ease-in-out infinite' : 'width:6px;height:6px;border-radius:9px;background:var(--line-2)',
+        style: 'display:flex;gap:11px;align-items:flex-start;padding:9px 0;opacity:' + (i <= s.stage ? '1' : '.38') + ';transition:opacity .3s ease',
+        showNote: i <= s.stage
+      })),
+      deepView: this.deepSteps.map((st, i) => Object.assign({}, st, {
+        n: String(i + 1).padStart(2, '0'),
+        done: i < s.deepStep, active: i === s.deepStep,
+        dot: i < s.deepStep ? 'width:7px;height:7px;border-radius:9px;background:var(--good)' : i === s.deepStep ? 'width:7px;height:7px;border-radius:9px;background:var(--accent);animation:breathe 1.1s ease-in-out infinite' : 'width:7px;height:7px;border-radius:1px;background:var(--line-2)',
+        style: 'display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);opacity:' + (i <= s.deepStep ? '1' : '.4') + ';transition:opacity .35s ease'
+      })),
+      deepStage: Math.min(s.deepStep + 1, 7),
+      docPages: [
+        { n: '12', label: 'Separator capability statement' },
+        { n: '19', label: 'Cell energy density targets' },
+        { n: '31', label: 'Pilot capacity table' },
+        { n: '44', label: 'Launch window, premium trims' }
+      ],
+      switchTrack: 'position:relative;width:40px;height:22px;border-radius:99px;border:1px solid ' + (s.theme === 'dark' ? 'var(--accent)' : 'var(--line-2)') + ';background:' + (s.theme === 'dark' ? 'var(--accent)' : 'var(--bg-2)') + ';cursor:pointer;padding:0;flex:0 0 40px;transition:background .18s ease,border-color .18s ease',
+      switchKnob: 'position:absolute;top:2px;left:' + (s.theme === 'dark' ? '20px' : '2px') + ';width:16px;height:16px;border-radius:99px;background:' + (s.theme === 'dark' ? 'var(--bg)' : 'var(--surface)') + ';box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .18s cubic-bezier(.2,.7,.2,1)',
+      stateCards: [
+        { kind: 'Empty', title: 'No history yet', body: 'Searches appear here the moment you run them, grouped by day.', cta: 'Start a search' },
+        { kind: 'Empty', title: 'Your library is empty', body: 'Save an answer or a source and it lands here. Projects group them.', cta: 'Browse Discover' },
+        { kind: 'Empty', title: 'This project has nothing in it', body: 'Run a search from inside the project and it stays attached.', cta: 'Research in project' },
+        { kind: 'Empty', title: 'No saved sources', body: 'Hover any source in the panel and press Save to keep it.', cta: 'Open last answer' },
+        { kind: 'Empty', title: 'No documents', body: 'PDF, DOCX, TXT and images. Answers cite page numbers.', cta: 'Upload a document' },
+        { kind: 'Empty', title: 'First search', body: 'Ask a question the way you would ask a colleague — full sentences work best.', cta: 'Use an example' },
+        { kind: 'Error', title: 'Search failed', body: 'The question was saved. Four of ten sources were already fetched and are cached.', cta: 'Try again' },
+        { kind: 'Error', title: 'You appear to be offline', body: 'We will run this the moment the connection returns. Nothing was lost.', cta: 'Retry now' },
+        { kind: 'Error', title: 'Source unavailable', body: 'nature.com returned 403. The cited excerpt below was captured on 14 Aug.', cta: 'View cached excerpt' },
+        { kind: 'Error', title: 'Answer stopped early', body: 'The synthesis failed after section two. Sections one and two are complete and cited.', cta: 'Regenerate from here' },
+        { kind: 'Error', title: 'Upload failed', body: 'The connection dropped at 62%. Resuming will not re-upload what already arrived.', cta: 'Resume upload' },
+        { kind: 'Error', title: 'Unsupported document', body: 'We can read PDF, DOCX, TXT and images. Scanned pages are OCR\u2019d automatically.', cta: 'Choose another file' }
+      ].map(c => Object.assign({}, c, {
+        tag: 'align-self:flex-start;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;border-radius:2px;border:1px solid ' +
+          (c.kind === 'Error' ? 'var(--accent);color:var(--accent);background:var(--accent-soft)' : 'var(--line);color:var(--ink-3);background:var(--bg-2)')
+      })),
+      projectName: (this.projects.find(p => p.id === s.project) || {}).name,
+      projectSources: this.sources.slice(0, 5),
+      clearLabel: s.historyEmpty ? 'Restore sample history' : 'Clear history',
+      historyGroups: this.historyGroups,
+      libTabs: ['All', 'Searches', 'Answers', 'Sources', 'Documents', 'Projects'].map(t => ({
+        id: t, label: t,
+        count: { All: 48, Searches: 21, Answers: 14, Sources: 8, Documents: 3, Projects: 4 }[t],
+        style: 'height:34px;padding:0 13px;background:none;border:0;border-bottom:2px solid ' + (s.libTab === t ? 'var(--ink)' : 'transparent') +
+          ';margin-bottom:-1px;cursor:pointer;font:' + (s.libTab === t ? '500' : '400') + ' 12.5px var(--sans);color:' + (s.libTab === t ? 'var(--ink)' : 'var(--ink-2)')
+      })),
+      libItems: (s.libTab === 'All' ? this.libAll : this.libAll.filter(i => i.kind === s.libTab.replace(/e?s$/, ''))).map(i => ({
+        kind: i.kind, kindShort: i.kind.slice(0, 2).toUpperCase(), title: i.title, meta: i.meta,
+        badge: 'width:24px;height:24px;flex:0 0 24px;border-radius:2px;display:flex;align-items:center;justify-content:center;font:500 8.5px var(--mono);letter-spacing:.04em;border:1px solid ' +
+          (i.kind === 'Answer' ? 'var(--accent);color:var(--accent);background:var(--accent-soft)' : 'var(--line);color:var(--ink-3);background:var(--bg-2)')
+      })),
+      elapsed: s.elapsed + 's', deepPct: 'transform-origin:left;transform:scaleX(' + (s.deepStep / this.deepSteps.length).toFixed(2) + ');transition:transform .5s ease',
+      sourceGroups: groups, srcCount: s.srcCount, sourceTotal: 10, panel: s.panel, panelClosed: !s.panel,
+      cite: s.cite, citePos: 'left:' + s.citeX + 'px;' + (s.citeBelow ? 'top:' + s.citeY + 'px' : 'bottom:' + Math.max(8, window.innerHeight - s.citeY) + 'px'),
+      toast: s.toast, modal: s.modal, evidence: s.evidence, evidenceLabel: s.evidence ? 'Hide comparison' : 'Show how sources compare',
+      libTab: s.libTab, historyEmpty: s.historyEmpty, historyFull: !s.historyEmpty,
+      docEmpty: s.doc === 'empty', docUploading: s.doc === 'uploading', docReady: s.doc === 'ready', docBad: s.doc === 'unsupported',
+      uploadBar: 'width:' + s.uploadPct + '%;height:100%;background:var(--accent);transition:width .18s linear',
+      uploadPct: s.uploadPct + '%',
+      mNavHome: this.mNav(s.mScreen === 'home'), mNavDiscover: this.mNav(s.mScreen === 'discover'),
+      mNavLib: this.mNav(s.mScreen === 'library'), mNavAnswer: this.mNav(s.mScreen === 'answer'),
+      mScreen: s.mScreen, mHome: s.mScreen === 'home', mAnswer: s.mScreen === 'answer', mDiscoverOn: s.mScreen === 'discover', mLib: s.mScreen === 'library', mDrawerOpen: s.mDrawer,
+      go: this.go, toggleTheme: this.toggleTheme, toggleMobile: this.toggleMobile, newResearch: this.newResearch,
+      setQuery: this.setQuery, onKey: this.onKey, submit: this.submit, focusOn: this.focusOn, focusOff: this.focusOff,
+      pickMode: this.pickMode, toggleModes: this.toggleModes, useSuggestion: this.useSuggestion,
+      showCite: this.showCite, holdCite: this.holdCite, hideCite: this.hideCite,
+      openModal: this.openModal, closeModal: this.closeModal, confirmModal: this.confirmModal, stop: this.stop,
+      toastSave: this.toastSave, toastOpen: this.toastOpen, saveSource: this.saveSource, clearToast: this.clearToast,
+      openProject: this.openProject, openRecent: this.openRecent, followUp: this.followUp,
+      togglePanel: this.togglePanel, toggleEvidence: this.toggleEvidence, setTab: this.setTab, clearHistory: this.clearHistory,
+      upload: this.upload, uploadFail: this.uploadFail, resetDoc: this.resetDoc, retry: this.retry,
+      mGo: this.mGo, mDrawerToggle: this.mDrawer, mSearch: this.mSearch
+    };
+  }
+}
+</script>
+</body>
+</html>

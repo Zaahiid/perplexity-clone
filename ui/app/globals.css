@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Cairn palette. Dark is a separate palette, not an inversion — warm blacks,
+   softened accent (per Settings > Appearance in the design).
+
+   These are plain runtime variables, so flipping [data-theme] on <html>
+   re-colours everything without a re-render.
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #f7f7f7;
+  --bg-2: #ededee;
+  --surface: #ffffff;
+  --sunk: #f2f2f3;
+  --ink: #18191b;
+  --ink-2: #54575b;
+  --ink-3: #6c6f74;
+  --line: #e1e2e3;
+  --line-2: #c9cbcd;
+  --accent: #9a4632;
+  --accent-2: #b25a44;
+  --accent-soft: #f1e7e4;
+  --good: #3d6754;
+}
+
+html[data-theme='dark'] {
+  --bg: #141310;
+  --bg-2: #1c1a16;
+  --surface: #1d1b17;
+  --sunk: #191712;
+  --ink: #efebe2;
+  --ink-2: #a29b8e;
+  --ink-3: #938c7e;
+  --line: #2c2a23;
+  --line-2: #3b372e;
+  --accent: #de8259;
+  --accent-2: #ea9068;
+  --accent-soft: #2a2019;
+  --good: #7fa98e;
+}
+
+/* `inline` emits `background-color: var(--bg)` rather than baking the value in,
+   which is what lets the palette above swap at runtime. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+
+  --font-sans: var(--font-instrument), ui-sans-serif, Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-plex), ui-monospace, Menlo, monospace;
+}
+
+@theme {
+  --animate-rise-in: riseIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  --animate-slide-l: slideL 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-breathe: breathe 1.1s ease-in-out infinite;
+  --animate-sweep: sweep 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slideL {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -380px 0;
+    }
+    100% {
+      background-position: 380px 0;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes sweep {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent-2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-2);
+    border: 3px solid var(--bg);
+    border-radius: 99px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Patterns the design repeats often enough that inlining them at every call
+   site would bury the structure.
+--------------------------------------------------------------------------- */
+@layer components {
+  /* The uppercase mono micro-label heading almost every section. */
+  .label-mono {
+    @apply font-mono text-[10px] uppercase tracking-[0.16em] text-ink-3;
+  }
+
+  .label-mono-accent {
+    @apply font-mono text-[10px] uppercase tracking-[0.16em] text-accent;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-[33px] cursor-pointer items-center gap-2 rounded-[2px] border-0 bg-ink px-[13px] text-[12.5px] font-medium text-bg transition-colors hover:bg-accent;
+  }
+
+  .btn-outline {
+    @apply inline-flex h-[33px] cursor-pointer items-center gap-2 rounded-[2px] border border-line bg-transparent px-[13px] text-[12.5px] text-ink-2 transition-colors hover:border-line-2 hover:text-ink;
+  }
+
+  .btn-ghost {
+    @apply inline-flex h-[31px] cursor-pointer items-center gap-[7px] rounded-[2px] border border-transparent bg-transparent px-3 text-[12.5px] text-ink-2 transition-colors hover:bg-bg-2 hover:text-ink;
+  }
+
+  /* Inline citation superscript. */
+  .cite-chip {
+    @apply ml-[2px] cursor-pointer rounded-[2px] border-0 bg-accent-soft px-1 py-px align-super font-mono text-[9.5px] font-medium text-accent transition-colors hover:bg-accent hover:text-bg;
+  }
+
+  /* A row in one of the many hairline-separated lists. */
+  .row-rule {
+    @apply w-full cursor-pointer border-0 border-b border-line bg-transparent text-left transition-colors hover:bg-sunk;
+  }
+
+  .shimmer-bar {
+    background: linear-gradient(90deg, var(--bg-2) 8%, var(--sunk) 18%, var(--bg-2) 33%);
+    background-size: 800px 100%;
+    @apply h-[13px] animate-shimmer rounded-[2px];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
